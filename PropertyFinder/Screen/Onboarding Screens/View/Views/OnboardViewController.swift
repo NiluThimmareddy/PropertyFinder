@@ -283,9 +283,7 @@ class OnboardViewController: UIViewController {
     }
 
     func navigateToHomeScreen() {
-
-        guard let homeVC = UIStoryboard(name: "Empty",bundle: nil).instantiateViewController(withIdentifier: "EmptyViewController") as? EmptyViewController else {
-
+        guard let homeVC = UIStoryboard(name: "CustomTabBar",bundle: nil).instantiateViewController(withIdentifier: "CustomTabBarController") as? CustomTabBarController else {
             return
         }
 
