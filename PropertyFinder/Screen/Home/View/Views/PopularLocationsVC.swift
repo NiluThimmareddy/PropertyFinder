@@ -156,6 +156,7 @@ extension PopularLocationsVC: UITableViewDelegate, UITableViewDataSource {
         ) as! PopularLocationListTVC
         let location = filteredLocations[indexPath.row]
         cell.configure(_with: location)
+        cell.delegate = self
         return cell
     }
 
@@ -172,5 +173,29 @@ extension PopularLocationsVC {
         UIView.animate(withDuration: 0.25) {
             self.view.layoutIfNeeded()
         }
+    }
+}
+
+extension PopularLocationsVC: PopularLocationListTVCDelegate {
+    
+    func didTapExploreProperties(for location: LocationDetail) {
+        navigateToExplorePropertyList(with: location)
+    }
+    
+    func navigateToExplorePropertyList(with location: LocationDetail) {
+        let storyboard = UIStoryboard(name: "Home", bundle: nil)
+        guard let exploreVC = storyboard.instantiateViewController(
+            withIdentifier: "ExplorePropertyListVC"
+        ) as? ExplorePropertyListVC else {
+            print("Error: Could not find ExplorePropertyListVC")
+            return
+        }
+        exploreVC.breadcrumbItems = [
+            "Locations",
+            "Damascus",
+            "Abu Roummanah"
+        ]
+        exploreVC.modalPresentationStyle = .fullScreen
+        present(exploreVC, animated: true)
     }
 }

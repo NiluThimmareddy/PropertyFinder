@@ -7,8 +7,7 @@
 
 import Foundation
 
-struct FeaturedProperty: Identifiable, Codable {
-    let id = UUID()
+struct FeaturedProperty: Codable {
     let referenceId: String       // e.g., "ID: 8420-DAM"
     let title: String             // e.g., "3 Bedroom Modern Apartment"
     let price: String                // e.g., 1450000 (Better to keep as Int for sorting/formatting)

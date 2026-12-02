@@ -22,4 +22,7 @@ class PropertyListCVC: UICollectionViewCell {
         propertyName.text = property.tags
     }
 
+    func configure(_with feature: String) {
+        propertyName.text = feature
+    }
 }

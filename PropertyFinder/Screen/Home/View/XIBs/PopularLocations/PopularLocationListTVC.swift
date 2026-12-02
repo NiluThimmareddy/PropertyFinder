@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol PopularLocationListTVCDelegate: AnyObject {
+    func didTapExploreProperties(for location: LocationDetail)
+}
+
 class PopularLocationListTVC: UITableViewCell {
     
     @IBOutlet weak var backView: UIView!
@@ -19,6 +23,9 @@ class PopularLocationListTVC: UITableViewCell {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var propertyListCollectionView: UICollectionView!
     @IBOutlet weak var explorePropertiesButton: UIButton!
+    
+    weak var delegate: PopularLocationListTVCDelegate?
+    private var currentLocation: LocationDetail?
     
     var tags: [PropertyName] = []
 
@@ -42,9 +49,12 @@ class PopularLocationListTVC: UITableViewCell {
     }
     
     @IBAction func explorePropertiesButtonAction(_ sender: Any) {
+        guard let location = currentLocation else { return }
+        delegate?.didTapExploreProperties(for: location)
     }
     
     func configure(_with locationDetails : LocationDetail) {
+        self.currentLocation = locationDetails
         propertyImgView.image = UIImage(named: locationDetails.imageName)
         badgeTitleLabel.text = locationDetails.badgeTitle
         propertyCountLabel.text = "\(locationDetails.propertyCount) Properties"

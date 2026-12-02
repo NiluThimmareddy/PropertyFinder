@@ -96,6 +96,10 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func viewAllFeaturedPropertiesButtonAction(_ sender: Any) {
+        let vc = storyboard?.instantiateViewController(withIdentifier: "ExplorePropertyListVC") as! ExplorePropertyListVC
+        vc.breadcrumbItems = ["Featured Properties"]
+        vc.modalPresentationStyle = .fullScreen
+        present(vc, animated: true)
     }
     
     @IBAction func viewAllExploreNewProjectButtonAction(_ sender: Any) {
