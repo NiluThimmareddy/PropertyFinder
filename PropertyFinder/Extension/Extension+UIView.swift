@@ -90,3 +90,143 @@ extension UIColor {
         self.init(red: r, green: g, blue: b, alpha: 1.0)
     }
 }
+
+
+
+
+extension UIViewController {
+
+    func enableSwipeToGoBack() {
+
+        let edgePan = UIScreenEdgePanGestureRecognizer(
+            target: self,
+            action: #selector(handleSwipeToGoBack(_:))
+        )
+
+        edgePan.edges = .left
+        view.addGestureRecognizer(edgePan)
+    }
+
+    @objc private func handleSwipeToGoBack(
+        _ gesture: UIScreenEdgePanGestureRecognizer
+    ) {
+
+        let translation = gesture.translation(in: view)
+
+        if gesture.state == .ended {
+
+            if translation.x > 100 {
+                if presentingViewController != nil {
+                    dismiss(animated: true)
+                } else {
+                    navigationController?.popViewController(
+                        animated: true
+                    )
+                }
+            }
+        }
+    }
+}
+
+
+
+extension UIViewController {
+
+    func showSwipeBackHintIfNeeded() {
+
+        let key = "hasShownSwipeBackHint"
+
+        // Show only once per installation
+        guard !UserDefaults.standard.bool(forKey: key) else {
+            return
+        }
+
+//        UserDefaults.standard.set(true, forKey: key)
+
+        let hintView = UIView()
+        hintView.backgroundColor = UIColor.black.withAlphaComponent(0.75)
+        hintView.layer.cornerRadius = 12
+        hintView.translatesAutoresizingMaskIntoConstraints = false
+
+        let arrow = UIImageView(
+            image: UIImage(systemName: "arrow.right")
+        )
+        arrow.tintColor = .white
+        arrow.contentMode = .scaleAspectFit
+        arrow.translatesAutoresizingMaskIntoConstraints = false
+
+        let messageLabel = UILabel()
+        messageLabel.text = "Swipe right to go back"
+        messageLabel.textColor = .white
+        messageLabel.font = .systemFont(ofSize: 14, weight: .medium)
+        messageLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        let stackView = UIStackView(
+            arrangedSubviews: [arrow, messageLabel]
+        )
+        stackView.axis = .horizontal
+        stackView.spacing = 10
+        stackView.alignment = .center
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+
+        hintView.addSubview(stackView)
+        view.addSubview(hintView)
+
+        NSLayoutConstraint.activate([
+
+            hintView.centerXAnchor.constraint(
+                equalTo: view.centerXAnchor
+            ),
+
+            hintView.centerYAnchor.constraint(
+                equalTo: view.centerYAnchor
+            ),
+
+            stackView.topAnchor.constraint(
+                equalTo: hintView.topAnchor,
+                constant: 14
+            ),
+
+            stackView.bottomAnchor.constraint(
+                equalTo: hintView.bottomAnchor,
+                constant: -14
+            ),
+
+            stackView.leadingAnchor.constraint(
+                equalTo: hintView.leadingAnchor,
+                constant: 16
+            ),
+
+            stackView.trailingAnchor.constraint(
+                equalTo: hintView.trailingAnchor,
+                constant: -16
+            ),
+
+            arrow.widthAnchor.constraint(equalToConstant: 22),
+            arrow.heightAnchor.constraint(equalToConstant: 22)
+        ])
+
+        // Animate arrow
+        UIView.animate(
+            withDuration: 0.5,
+            delay: 0,
+            options: [.autoreverse, .repeat, .allowUserInteraction],
+            animations: {
+                arrow.transform = CGAffineTransform(
+                    translationX: 15,
+                    y: 0
+                )
+            }
+        )
+
+        // Hide after 3 seconds
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+
+            UIView.animate(withDuration: 0.3, animations: {
+                hintView.alpha = 0
+            }, completion: { _ in
+                hintView.removeFromSuperview()
+            })
+        }
+    }
+}

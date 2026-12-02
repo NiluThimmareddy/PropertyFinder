@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y6W-OH-hqX">
     <device id="retina6_3" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -53,10 +53,10 @@
                                                                 <rect key="frame" x="0.0" y="0.0" width="51" height="35"/>
                                                                 <color key="backgroundColor" red="0.93725490199999995" green="0.95686274510000002" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                                 <color key="tintColor" red="0.043137254899999998" green="0.10980392160000001" blue="0.18823529410000001" alpha="1" colorSpace="calibratedRGB"/>
-                                                                <menu key="menu" id="K20-oU-q5K">
+                                                                <menu key="menu" title="select currency" id="K20-oU-q5K">
                                                                     <children>
-                                                                        <command title="Item 1" id="6Pt-Hd-Ifn"/>
-                                                                        <command title="Item 2" id="fIe-Qo-djv"/>
+                                                                        <command title="$" discoverabilityTitle="US Dollar" id="6Pt-Hd-Ifn"/>
+                                                                        <command title="SYP" discoverabilityTitle="Syrian Pound" id="fIe-Qo-djv"/>
                                                                     </children>
                                                                 </menu>
                                                                 <state key="normal" title="Property Type">
@@ -66,15 +66,20 @@
                                                                     <imageReference key="image" image="chevron.down" catalog="system" symbolScale="small"/>
                                                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="10"/>
                                                                 </buttonConfiguration>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="17.5"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </button>
                                                             <button opaque="NO" contentMode="scaleToFill" semanticContentAttribute="forceRightToLeft" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="njZ-Lg-T9X">
                                                                 <rect key="frame" x="61.000000000000028" y="0.0" width="58" height="35"/>
                                                                 <color key="backgroundColor" red="0.93725490199999995" green="0.95686274510000002" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                                 <color key="tintColor" red="0.043137254899999998" green="0.10980392160000001" blue="0.18823529410000001" alpha="1" colorSpace="calibratedRGB"/>
-                                                                <menu key="menu" id="ADK-XS-tvD">
+                                                                <menu key="menu" title="Language" id="ADK-XS-tvD">
                                                                     <children>
-                                                                        <command title="Item 1" id="OeR-mQ-OMt"/>
-                                                                        <command title="Item 2" id="tFH-yU-hLd"/>
+                                                                        <command title="English" id="OeR-mQ-OMt"/>
+                                                                        <command title="Arabic" id="tFH-yU-hLd"/>
                                                                     </children>
                                                                 </menu>
                                                                 <state key="normal" title="Property Type">
@@ -84,19 +89,31 @@
                                                                     <imageReference key="image" image="chevron.down" catalog="system" symbolScale="small"/>
                                                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="10"/>
                                                                 </buttonConfiguration>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="17.5"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </button>
                                                             <button opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HOU-ay-fd9">
                                                                 <rect key="frame" x="129.00000000000003" y="0.0" width="24.333333333333343" height="35"/>
                                                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                 <state key="normal" title="Button"/>
                                                                 <buttonConfiguration key="configuration" style="plain" image="bell" catalog="system"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="17.5"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                                 <connections>
                                                                     <action selector="notifictionButtonAction:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="nW0-HT-3OP"/>
                                                                 </connections>
                                                             </button>
                                                         </subviews>
                                                         <constraints>
-                                                            <constraint firstAttribute="width" constant="153.36000000000001" id="F4v-h2-U9N"/>
+                                                            <constraint firstAttribute="width" constant="153.36000000000001" id="F4v-h2-U9N">
+                                                                <variation key="heightClass=regular-widthClass=regular" constant="250"/>
+                                                            </constraint>
                                                             <constraint firstAttribute="height" constant="35" id="J1B-0p-k3i"/>
                                                         </constraints>
                                                     </stackView>
@@ -153,7 +170,7 @@
                                                                 <rect key="frame" x="0.0" y="57" width="346" height="45"/>
                                                                 <subviews>
                                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mappin.and.ellipse" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="lQo-QN-NfJ">
-                                                                        <rect key="frame" x="13" y="11.666666666666677" width="16" height="20.333333333333329"/>
+                                                                        <rect key="frame" x="13" y="12.000000000000009" width="16" height="19.666666666666671"/>
                                                                         <color key="tintColor" red="0.0" green="0.41568627450980389" blue="0.38823529411764707" alpha="1" colorSpace="calibratedRGB"/>
                                                                         <constraints>
                                                                             <constraint firstAttribute="width" constant="16" id="1d5-a4-EcY"/>
@@ -175,6 +192,11 @@
                                                                     <constraint firstItem="yzF-Kg-La6" firstAttribute="top" secondItem="NRO-Vg-gnE" secondAttribute="top" id="PH9-wZ-QFF"/>
                                                                     <constraint firstAttribute="bottom" secondItem="yzF-Kg-La6" secondAttribute="bottom" id="wG3-0g-mGl"/>
                                                                 </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="10"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </view>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OXP-8y-fwH">
                                                                 <rect key="frame" x="0.0" y="114" width="346" height="45"/>
@@ -228,6 +250,11 @@
                                                                     <constraint firstAttribute="bottom" secondItem="DlO-55-AvH" secondAttribute="bottom" id="WnX-6Z-5ib"/>
                                                                     <constraint firstAttribute="trailing" secondItem="BoE-m8-WoJ" secondAttribute="trailing" constant="8" id="iQy-k3-Ezb"/>
                                                                 </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="10"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </view>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZSW-pv-hzV">
                                                                 <rect key="frame" x="0.0" y="171" width="346" height="45"/>
@@ -281,6 +308,11 @@
                                                                     <constraint firstItem="BAA-M9-Y38" firstAttribute="leading" secondItem="ZSW-pv-hzV" secondAttribute="leading" id="fRq-sb-cXk"/>
                                                                     <constraint firstItem="BAA-M9-Y38" firstAttribute="top" secondItem="ZSW-pv-hzV" secondAttribute="top" id="yar-oc-kfq"/>
                                                                 </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                        <real key="value" value="10"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </view>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lcE-qU-es9">
                                                                 <rect key="frame" x="0.0" y="228" width="346" height="45"/>
@@ -305,6 +337,11 @@
                                                                                     <imageReference key="image" image="chevron.down" catalog="system" symbolScale="small"/>
                                                                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="10"/>
                                                                                 </buttonConfiguration>
+                                                                                <userDefinedRuntimeAttributes>
+                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                                        <real key="value" value="5"/>
+                                                                                    </userDefinedRuntimeAttribute>
+                                                                                </userDefinedRuntimeAttributes>
                                                                             </button>
                                                                             <button opaque="NO" contentMode="scaleToFill" semanticContentAttribute="forceRightToLeft" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="adQ-1n-mIA">
                                                                                 <rect key="frame" x="110" y="0.0" width="94.666666666666686" height="45"/>
@@ -323,6 +360,11 @@
                                                                                     <imageReference key="image" image="chevron.down" catalog="system" symbolScale="small"/>
                                                                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="10"/>
                                                                                 </buttonConfiguration>
+                                                                                <userDefinedRuntimeAttributes>
+                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                                        <real key="value" value="5"/>
+                                                                                    </userDefinedRuntimeAttribute>
+                                                                                </userDefinedRuntimeAttributes>
                                                                             </button>
                                                                             <button opaque="NO" contentMode="scaleToFill" semanticContentAttribute="forceRightToLeft" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4Pc-Vs-TAd">
                                                                                 <rect key="frame" x="209.66666666666666" y="0.0" width="86.333333333333343" height="45"/>
@@ -341,6 +383,11 @@
                                                                                     <imageReference key="image" image="chevron.down" catalog="system" symbolScale="small"/>
                                                                                     <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="10"/>
                                                                                 </buttonConfiguration>
+                                                                                <userDefinedRuntimeAttributes>
+                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                                        <real key="value" value="5"/>
+                                                                                    </userDefinedRuntimeAttribute>
+                                                                                </userDefinedRuntimeAttributes>
                                                                             </button>
                                                                             <button opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="749" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lAk-5q-q9O">
                                                                                 <rect key="frame" x="301" y="0.0" width="45" height="45"/>
@@ -348,6 +395,11 @@
                                                                                 <color key="tintColor" red="0.043137254901960784" green="0.10980392156862745" blue="0.18823529411764706" alpha="1" colorSpace="calibratedRGB"/>
                                                                                 <state key="normal" title="Button"/>
                                                                                 <buttonConfiguration key="configuration" style="plain" image="slider.horizontal.3" catalog="system"/>
+                                                                                <userDefinedRuntimeAttributes>
+                                                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                                        <real key="value" value="5"/>
+                                                                                    </userDefinedRuntimeAttribute>
+                                                                                </userDefinedRuntimeAttributes>
                                                                                 <connections>
                                                                                     <action selector="filterButtonAction:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="lBe-S4-PCH"/>
                                                                                 </connections>
@@ -375,6 +427,11 @@
                                                                             <imageReference key="image" image="arrow.right" catalog="system" symbolScale="medium"/>
                                                                             <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="14"/>
                                                                         </buttonConfiguration>
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                                                <real key="value" value="10"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
                                                                         <connections>
                                                                             <action selector="searchPropertiesButtonAction:" destination="Y6W-OH-hqX" eventType="touchUpInside" id="dTo-be-HuS"/>
                                                                         </connections>
@@ -476,6 +533,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="923.5" id="u7C-gk-TOT"/>
                                                 </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
                                             </tableView>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore New Project" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vz4-Gg-ZBt">
                                                 <rect key="frame" x="16" y="1762.6666666666667" width="189" height="24"/>
@@ -514,6 +576,11 @@
                                                     <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                                 </collectionViewFlowLayout>
                                                 <cells/>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                        <real key="value" value="10"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
                                                 <connections>
                                                     <outlet property="dataSource" destination="Y6W-OH-hqX" id="T6F-FA-phd"/>
                                                     <outlet property="delegate" destination="Y6W-OH-hqX" id="Gqa-rC-yXT"/>
@@ -718,7 +785,9 @@
                                                             </button>
                                                         </subviews>
                                                         <constraints>
-                                                            <constraint firstAttribute="width" constant="153.36000000000001" id="czi-vR-OIb"/>
+                                                            <constraint firstAttribute="width" constant="153.36000000000001" id="czi-vR-OIb">
+                                                                <variation key="heightClass=regular-widthClass=regular" constant="250"/>
+                                                            </constraint>
                                                             <constraint firstAttribute="height" constant="35" id="p50-ma-MfW"/>
                                                         </constraints>
                                                     </stackView>
@@ -1066,18 +1135,18 @@
         </scene>
     </scenes>
     <resources>
-        <image name="arrow.right" catalog="system" width="128" height="99"/>
-        <image name="arrow.up.arrow.down" catalog="system" width="128" height="102"/>
-        <image name="bell" catalog="system" width="121" height="128"/>
-        <image name="building.2" catalog="system" width="116" height="128"/>
-        <image name="chevron.down" catalog="system" width="128" height="75"/>
-        <image name="globe.americas.fill" catalog="system" width="128" height="128"/>
+        <image name="arrow.right" catalog="system" width="128" height="95"/>
+        <image name="arrow.up.arrow.down" catalog="system" width="128" height="99"/>
+        <image name="bell" catalog="system" width="125" height="128"/>
+        <image name="building.2" catalog="system" width="120" height="128"/>
+        <image name="chevron.down" catalog="system" width="128" height="70"/>
+        <image name="globe.americas.fill" catalog="system" width="128" height="123"/>
         <image name="ic_logo" width="13" height="10.5"/>
         <image name="ic_mapIcon" width="5.5" height="7"/>
         <image name="ic_searchBacground" width="780" height="576"/>
-        <image name="magnifyingglass" catalog="system" width="128" height="121"/>
-        <image name="mappin.and.ellipse" catalog="system" width="106" height="128"/>
-        <image name="slider.horizontal.3" catalog="system" width="128" height="103"/>
+        <image name="magnifyingglass" catalog="system" width="128" height="117"/>
+        <image name="mappin.and.ellipse" catalog="system" width="110" height="128"/>
+        <image name="slider.horizontal.3" catalog="system" width="128" height="99"/>
         <systemColor name="secondaryLabelColor">
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
@@ -1088,7 +1157,7 @@
             <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.29803921570000003" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="tintColor">
-            <color red="0.0" green="0.53333333329999999" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

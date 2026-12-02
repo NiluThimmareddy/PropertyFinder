@@ -62,8 +62,14 @@ class PopularLocationsVC: UIViewController {
     var selectedIndex: Int = 0
     var filteredLocations: [LocationDetail] = []
     
+    
+    var selectedCurrency :  currencyType = .usd
+    var selectedLanguage :  AppLanguage = .english
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        enableSwipeToGoBack()
+        setupDropDownMenus()
         popularLocationsListCollection.register(UINib(nibName: "PopularLocationsListCVC", bundle: nil), forCellWithReuseIdentifier: "PopularLocationsListCVC")
         popularLocationsListCollection.allowsSelection = true
         if let layouts = popularLocationsListCollection.collectionViewLayout as? UICollectionViewFlowLayout {
@@ -76,6 +82,10 @@ class PopularLocationsVC: UIViewController {
         updateTableViewHeight()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        showSwipeBackHintIfNeeded()
+    }
+    
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let expectedHeight = propertiesListTableView.contentSize.height
@@ -85,6 +95,12 @@ class PopularLocationsVC: UIViewController {
     }
     
     @IBAction func notificationsButtonAction(_ sender: Any) {
+        
+        let stroryboard = UIStoryboard(name: "Notification", bundle: nil)
+        let vc = stroryboard.instantiateViewController(withIdentifier: "NotificationViewController") as! NotificationViewController
+    
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true)
     }
     
     @IBAction func searchPropertyButtonAction(_ sender: Any) {
@@ -172,5 +188,69 @@ extension PopularLocationsVC {
         UIView.animate(withDuration: 0.25) {
             self.view.layoutIfNeeded()
         }
+    }
+}
+
+
+
+extension PopularLocationsVC {
+    
+    
+    func setupDropDownMenus(){
+        let usdAction = UIAction(
+            title: "$",
+            state: selectedCurrency == .usd ? .on : .off,
+        ) { [weak self] _ in
+            self?.selectedCurrency = .usd
+            self?.setupDropDownMenus()
+        }
+        
+        let sypAction = UIAction(
+            title: "SYP",
+            state: selectedCurrency == .syp ? .on : .off
+        ){ [weak self] _ in
+            self?.selectedCurrency = .syp
+            self?.setupDropDownMenus()
+        }
+        
+        selectPriceButton.menu = UIMenu(
+            title: "Select Currency",
+            children: [usdAction, sypAction]
+        )
+        
+        selectPriceButton.showsMenuAsPrimaryAction = true
+        
+        // Language Menu
+        let englishAction = UIAction(
+            title: "English",
+            state: selectedLanguage == .english ? .on : .off
+        ) { [weak self] _ in
+            
+            self?.selectedLanguage = .english
+            self?.setupDropDownMenus()
+            
+            // Handle language change
+        }
+        
+        let arabicAction = UIAction(
+            title: "Arabic",
+            state: selectedLanguage == .arabic ? .on : .off
+        ) { [weak self] _ in
+            
+            self?.selectedLanguage = .arabic
+            self?.setupDropDownMenus()
+            
+            // Handle language change
+        }
+        
+        selectLanguageButton.menu = UIMenu(
+            title: "Select Language",
+            children: [englishAction, arabicAction]
+        )
+        
+        selectLanguageButton.showsMenuAsPrimaryAction = true
+        
+        selectPriceButton.setTitle(selectedCurrency.rawValue, for: .normal)
+        selectLanguageButton.setTitle(selectedLanguage.rawValue , for: .normal)
     }
 }

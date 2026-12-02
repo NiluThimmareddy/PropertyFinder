@@ -6,9 +6,19 @@
 //
 
 import UIKit
+enum currencyType : String {
+    case usd = "$"
+    case syp = "SYP"
+}
+
+enum AppLanguage : String {
+    case english = "English"
+    case arabic = "Arabic"
+}
+
 
 class HomeViewController: UIViewController {
-
+    
     @IBOutlet weak var scrollView: UIScrollView!
     @IBOutlet weak var insideScrollView: UIView!
     @IBOutlet weak var topView: UIView!
@@ -59,9 +69,9 @@ class HomeViewController: UIViewController {
     
     let featuredProperties: [FeaturedProperty] = [
         FeaturedProperty(referenceId: "8420-DAM",title: "3 Bedroom Modern Apartment",price: "1,450,000",location: "Damascus, Abu Roumman",imageName: "ic_property1",isFeatured: true,imageCount: "1/24",isFavorite: false,
-            beds: 3,baths: 2,areaSqFt: 1850),
+                         beds: 3,baths: 2,areaSqFt: 1850),
         FeaturedProperty(referenceId: "2950-YAF",title: "4 Bedroom Luxury Villa",price: "12,800,000",location: "Damascus, Malki",imageName: "ic_property2",isFeatured: true,imageCount: "1/24",isFavorite: false,beds: 4,
-            baths: 4,areaSqFt: 3400)
+                         baths: 4,areaSqFt: 3400)
     ]
     
     let exploreNewProjects: [ExploreNewProject] = [
@@ -72,14 +82,22 @@ class HomeViewController: UIViewController {
     
     private var normalSearchStackHeight: CGFloat = 0
     
+    var selectedCurrency :  currencyType = .usd
+    var selectedLanguage :  AppLanguage = .english
     override func viewDidLoad() {
         super.viewDidLoad()
         setUpTableView()
         setUpCollectionView()
         setUpUI()
+        setupDropDownMenus()
     }
     
     @IBAction func notifictionButtonAction(_ sender: Any) {
+        let stroryboard = UIStoryboard(name: "Notification", bundle: nil)
+        let vc = stroryboard.instantiateViewController(withIdentifier: "NotificationViewController") as! NotificationViewController
+    
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true)
     }
     
     @IBAction func filterButtonAction(_ sender: Any) {
@@ -92,7 +110,7 @@ class HomeViewController: UIViewController {
         let storyboard = storyboard?.instantiateViewController(withIdentifier: "PopularLocationsVC") as! PopularLocationsVC
         storyboard.modalPresentationStyle = .fullScreen
         present(storyboard, animated: true)
-//        self.navigationController?.pushViewController(storyboard, animated: true)
+        //        self.navigationController?.pushViewController(storyboard, animated: true)
     }
     
     @IBAction func viewAllFeaturedPropertiesButtonAction(_ sender: Any) {
@@ -100,7 +118,7 @@ class HomeViewController: UIViewController {
     
     @IBAction func viewAllExploreNewProjectButtonAction(_ sender: Any) {
     }
- 
+    
     @IBAction func segmentControlValueChanged(_ sender: UISegmentedControl) {
         updateSearchViewForSegment()
     }
@@ -132,22 +150,22 @@ extension HomeViewController : UICollectionViewDelegate, UICollectionViewDataSou
         } else {
             return UICollectionViewCell()
         }
-        
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        let itemWidth : CGFloat
+        
         if collectionView == popularLocationsCollectionView {
-            let itemWidth = collectionView.frame.width * 0.39
-            let itemHeight =  collectionView.frame.height
-            return CGSize(width: itemWidth, height: itemHeight)
+            itemWidth = isPad ? 0.25 : 0.39
         } else if collectionView == exploreNewProjectCollectionView {
-            let itemWidth = collectionView.frame.width * 0.745
-            let itemHeight =  collectionView.frame.height
-            return CGSize(width: itemWidth, height: itemHeight)
+            itemWidth = isPad ? 0.48 : 0.745
         } else {
-            return CGSize(width: 0, height: 0)
+            return .zero
         }
         
+        return CGSize(width: collectionView.frame.width * itemWidth, height: collectionView.frame.height)
     }
 }
 
@@ -172,6 +190,7 @@ extension HomeViewController {
     func setUpUI() {
         normalSearchStackHeight = searchStackViewHeightConstraint.constant
         updateSearchViewForSegment()
+        searchView.addLightShadow()
         segmentControl.setTitleTextAttributes([.foregroundColor: UIColor(hex: "#43474E")],for: .normal)
         segmentControl.setTitleTextAttributes([.foregroundColor: UIColor.white],for: .selected)
     }
@@ -179,9 +198,9 @@ extension HomeViewController {
     func setUpTableView() {
         featuredPropertiesTableView.delegate = self
         featuredPropertiesTableView.dataSource = self
-
+        
         featuredPropertiesTableView.register(UINib(nibName: "FeaturedPropertiesTVC", bundle: Bundle.main),
-            forCellReuseIdentifier: "FeaturedPropertiesTVC")
+                                             forCellReuseIdentifier: "FeaturedPropertiesTVC")
     }
     
     func setUpCollectionView() {
@@ -197,19 +216,90 @@ extension HomeViewController {
     }
     
     func updateSearchViewForSegment() {
-
+        
         let isNewProjects = segmentControl.selectedSegmentIndex == 2
-
+        
         UIView.animate(withDuration: 0.25) {
-
+            
             self.modernLivingView.isHidden = !isNewProjects
             self.searchProjectView.isHidden = !isNewProjects
-
+            
             self.searchStackViewHeightConstraint.constant = isNewProjects
-                ? self.normalSearchStackHeight
-                : self.normalSearchStackHeight - 90
-
+            ? self.normalSearchStackHeight
+            : self.normalSearchStackHeight - 90
+            
             self.view.layoutIfNeeded()
         }
     }
+}
+
+extension HomeViewController {
+    func setupDropDownMenus(){
+        let usdAction = UIAction(
+            title: "$",
+            state: selectedCurrency == .usd ? .on : .off,
+        ) { [weak self] _ in
+            self?.selectedCurrency = .usd
+            self?.setupDropDownMenus()
+        }
+        
+        let sypAction = UIAction(
+            title: "SYP",
+            state: selectedCurrency == .syp ? .on : .off
+        ){ [weak self] _ in
+            self?.selectedCurrency = .syp
+            self?.setupDropDownMenus()
+        }
+        
+        selectPriceTypeButton.menu = UIMenu(
+            title: "Select Currency",
+            children: [usdAction, sypAction]
+            )
+        
+        selectPriceTypeButton.showsMenuAsPrimaryAction = true
+        
+        // Language Menu
+        let englishAction = UIAction(
+               title: "English",
+               state: selectedLanguage == .english ? .on : .off
+           ) { [weak self] _ in
+
+               self?.selectedLanguage = .english
+               self?.setupDropDownMenus()
+
+               // Handle language change
+           }
+
+           let arabicAction = UIAction(
+               title: "Arabic",
+               state: selectedLanguage == .arabic ? .on : .off
+           ) { [weak self] _ in
+
+               self?.selectedLanguage = .arabic
+               self?.setupDropDownMenus()
+
+               // Handle language change
+           }
+        
+        selectLanguageButton.menu = UIMenu(
+            title: "Select Language",
+            children: [englishAction, arabicAction]
+            )
+        
+        selectLanguageButton.showsMenuAsPrimaryAction = true
+        
+        selectPriceTypeButton.setTitle(selectedCurrency.rawValue, for: .normal)
+        selectLanguageButton.setTitle(selectedLanguage.rawValue , for: .normal)
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }

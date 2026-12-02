@@ -34,13 +34,10 @@ class EmptyViewController: UIViewController {
         
         backToSearchButton.isHidden = true
         emptyActionButton.layer.cornerRadius = 12
-        
         updateEmptyScreens()
-        
     }
     
     func updateEmptyScreens(){
-        
         let model = emptyScreenData[currentIndex]
         emptyimages.image = UIImage(named: model.images)
         emptyTitleLabel.text = model.title
@@ -67,19 +64,29 @@ class EmptyViewController: UIViewController {
     
     @IBAction func emptyActionButtonTapped(_ sender: UIButton) {
         
-        currentIndex = currentIndex + 1
+//        currentIndex = currentIndex + 1
+//        
+//        if currentIndex < emptyScreenData.count{
+//            updateEmptyScreens()
+//            
+//        }else{
+//            currentIndex = 0
+//            updateEmptyScreens()
+//        }
         
-        if currentIndex < emptyScreenData.count{
-            updateEmptyScreens()
-            
-        }else{
-            currentIndex = 0
-            updateEmptyScreens()
-        }
+//        switch currentIndex {
+//       
+//        case 2:
+//            // search page
+//        default :
+//            
+//            // present Properties page
+//            
+//            break
+//        }
     }
     
     @IBAction func backToSearchButtonTapped(_ sender: UIButton) {
-        
         dismiss(animated: true)
         
     }
