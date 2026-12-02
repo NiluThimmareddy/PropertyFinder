@@ -215,6 +215,10 @@ extension PopularLocationsVC: PopularLocationListTVCDelegate {
         ]
         exploreVC.modalPresentationStyle = .fullScreen
         present(exploreVC, animated: true)
+    }
+    
+}
+
 extension PopularLocationsVC {
     
     

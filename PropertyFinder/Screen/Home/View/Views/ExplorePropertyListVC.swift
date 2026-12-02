@@ -183,14 +183,14 @@ extension ExplorePropertyListVC : UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 584.25
+        return 589.25
     }
 }
 
 
 extension ExplorePropertyListVC {
     private func updateTableViewHeight() {
-        let rowHeight: CGFloat = 584.25
+        let rowHeight: CGFloat = 589.25
         let totalHeight = CGFloat(exploreProperties.count) * rowHeight
         explorePropertiesTableViewHeightConstraint.constant = totalHeight + 10
         view.layoutIfNeeded()
