@@ -7,12 +7,27 @@
 
 import Foundation
 
-import Foundation
-
 struct ExploreNewProject: Codable {
     let imageName: String
     let deliveryDate: String
     let developerName: String
     let projectName: String
     let location: String         
+}
+
+import Foundation
+
+struct ExploreProject: Codable {
+    let imageName: String
+    let statusBadge: String?
+    let photoCount: Int
+    let developerName: String
+    let projectName: String
+    let location: String
+    let startingPrice: String
+    let priceNote: String
+    let unitTypes: String
+    let deliveryDate: String
+    let paymentPlan: String
+    var isInCompare: Bool
 }

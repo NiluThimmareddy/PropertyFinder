@@ -7,6 +7,11 @@
 
 import UIKit
 
+enum ExplorePropertyListType {
+    case featuredProperties
+    case exploreNewProjects
+}
+
 class ExplorePropertyListVC: UIViewController {
 
     @IBOutlet weak var scrollView: UIScrollView!
@@ -17,13 +22,29 @@ class ExplorePropertyListVC: UIViewController {
     @IBOutlet weak var filterbutton: UIButton!
     @IBOutlet weak var explorePropertiesTableView: UITableView!
     @IBOutlet weak var explorePropertiesTableViewHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var centerView: UIView!
     @IBOutlet weak var bottomView: UIView!
     @IBOutlet weak var viewMorePropertiesbutton: UIButton!
     @IBOutlet weak var showVerifiedPropertiesLabel: UILabel!
     @IBOutlet weak var browseMapViewButton: UIButton!
     @IBOutlet weak var breadcrumbScrollView: UIScrollView!
+    @IBOutlet weak var propertiesSelectedLabel: UILabel!
+    @IBOutlet weak var propertiesSelectedCountLabel: UILabel!
+    @IBOutlet weak var clearAllButton: UIButton!
+    @IBOutlet weak var propertyOneImgView: UIImageView!
+    @IBOutlet weak var propertyTwoImgView: UIImageView!
+    @IBOutlet weak var locationsLabel: UILabel!
+    @IBOutlet weak var viewComparisonButton: UIButton!
+    @IBOutlet weak var bottomViewHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var propertyOneImageBackView: UIView!
+    @IBOutlet weak var propertyTwoImageBackView: UIView!
+    
     
     var breadcrumbItems: [String] = []
+    var listType: ExplorePropertyListType = .featuredProperties
+
+    private let maxCompareCount = 3
+    private var selectedCompareIndexes: Set<Int> = []
     
     let exploreProperties: [ExploreProperty] = [
         ExploreProperty(imageName: "ic_explore3",isFeatured: true,photoCount: 18,category: "LUXURY PENTHOUSE",
@@ -46,7 +67,6 @@ class ExplorePropertyListVC: UIViewController {
             ]
         ),
         
-        // 2. Coastal Garden Villa (Middle)
         ExploreProperty(imageName: "ic_popularLocation3",isFeatured: true,photoCount: 24,category: "LUXURY VILLA",
             referenceId: "ID: #LV-8829",title: "Coastal Garden Villa with Panoramic Sea View",location: "Al Rimal Al Shamali, Latakia",
             pricing: PropertyPricing(
@@ -70,7 +90,6 @@ class ExplorePropertyListVC: UIViewController {
             ]
         ),
         
-        // 3. Spacious Family Duplex (Bottom)
         ExploreProperty(imageName: "ic_property2",isFeatured: true,photoCount: 12,category: "MODERN DUPLEX",
             referenceId: "ID: #MD-7712",title: "Spacious Family Duplex in Al-Malki",location: "Al Malki, Damascus",
             pricing: PropertyPricing(
@@ -95,14 +114,182 @@ class ExplorePropertyListVC: UIViewController {
         )
     ]
     
+    var exploreNewProjects: [ExploreProject] = [
+        ExploreProject(imageName: "ic_explore1",statusBadge: "Available",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
+            startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",
+            deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false),
+        ExploreProject(imageName: "ic_explore3",statusBadge: "Under Construction",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false),
+        ExploreProject(imageName: "ic_property2",statusBadge: "Off - Plan",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
+            startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",
+            deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false
+        )
+    ]
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        setUpUI()
+    }
+    
+    @IBAction func backButtonAction(_ sender: Any) {
+        self.dismiss(animated: true)
+    }
+    
+    @IBAction func filterbuttonAction(_ sender: Any) {
+    }
+    
+    @IBAction func viewMorePropertiesButtonAction(_ sender: Any) {
+    }
+    
+    @IBAction func browseMapViewButtonAction(_ sender: Any) {
+    }
+    
+    @IBAction func clearAllbuttonAction(_ sender: Any) {
+        selectedCompareIndexes.removeAll()
+        explorePropertiesTableView.reloadData()
+        updateCompareView()
+    }
+    
+    @IBAction func viewComparisonButtonAction(_ sender: Any) {
+    }
+    
+}
+
+
+extension ExplorePropertyListVC : UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView,numberOfRowsInSection section: Int) -> Int {
+        switch listType {
+        case .featuredProperties:
+            return exploreProperties.count
+        case .exploreNewProjects:
+            return exploreNewProjects.count
+        }
+    }
+    
+    func tableView(_ tableView: UITableView,cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        switch listType {
+        case .featuredProperties:
+            let cell = tableView.dequeueReusableCell(withIdentifier: "ExplorePropertyListTVC",for: indexPath
+            ) as! ExplorePropertyListTVC
+            let property = exploreProperties[indexPath.row]
+            cell.configure(_with: property)
+            return cell
+        case .exploreNewProjects:
+            let cell = tableView.dequeueReusableCell(withIdentifier: "ExploreNewProjectTVC",for: indexPath
+            ) as! ExploreNewProjectTVC
+            var explore = exploreNewProjects[indexPath.row]
+            explore.isInCompare = selectedCompareIndexes.contains(indexPath.row)
+            cell.configure(_with: explore)
+            cell.onCompareTapped = { [weak self] in
+                guard let self = self else { return }
+                self.toggleCompareSelection(at: indexPath.row)
+            }
+            return cell
+        }
+    }
+    
+    func tableView(_ tableView: UITableView,heightForRowAt indexPath: IndexPath) -> CGFloat {
+        switch listType {
+        case .featuredProperties:
+            return 589.25
+        case .exploreNewProjects:
+            return 587.75
+        }
+    }
+}
+
+extension ExplorePropertyListVC {
+    
+    func setUpUI() {
         setupBreadcrumb()
         
-        explorePropertiesTableView.register(UINib(nibName: "ExplorePropertyListTVC", bundle: nil), forCellReuseIdentifier: "ExplorePropertyListTVC")
+        explorePropertiesTableView.delegate = self
+        explorePropertiesTableView.dataSource = self
+        explorePropertiesTableView.register(UINib(nibName: "ExplorePropertyListTVC", bundle: nil),
+            forCellReuseIdentifier: "ExplorePropertyListTVC")
+        explorePropertiesTableView.register(UINib(nibName: "ExploreNewProjectTVC", bundle: nil),
+            forCellReuseIdentifier: "ExploreNewProjectTVC")
+        explorePropertiesTableView.isScrollEnabled = false
+        explorePropertiesTableView.rowHeight = UITableView.automaticDimension
         updateTableViewHeight()
+
         breadcrumbScrollView.showsHorizontalScrollIndicator = false
         breadcrumbScrollView.alwaysBounceHorizontal = false
+        
+        setupCompareView()
+    }
+    
+    private func updateTableViewHeight() {
+        let totalHeight: CGFloat
+        switch listType {
+        case .featuredProperties: totalHeight = CGFloat(exploreProperties.count) * 589.25
+        case .exploreNewProjects: totalHeight = CGFloat(exploreNewProjects.count) * 587.75
+        }
+        explorePropertiesTableViewHeightConstraint.constant = totalHeight + 10
+        view.layoutIfNeeded()
+    }
+    
+    private func setupCompareView() {
+        bottomView.isHidden = true
+        bottomViewHeightConstraint.constant = 0
+        propertyOneImageBackView.isHidden = true
+        propertyTwoImageBackView.isHidden = true
+        updateCompareView()
+    }
+    
+    private func toggleCompareSelection(at index: Int) {
+        if selectedCompareIndexes.contains(index) {
+            selectedCompareIndexes.remove(index)
+        } else {
+            guard selectedCompareIndexes.count < maxCompareCount else {
+                let alert = UIAlertController(
+                    title: "Compare Limit",
+                    message: "You can compare a maximum of 3 properties.",
+                    preferredStyle: .alert
+                )
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                present(alert, animated: true)
+                return
+            }
+            selectedCompareIndexes.insert(index)
+        }
+        explorePropertiesTableView.reloadRows(
+            at: [IndexPath(row: index, section: 0)],
+            with: .none
+        )
+        updateCompareView()
+    }
+    
+    private func updateCompareView() {
+        let selectedCount = selectedCompareIndexes.count
+        let shouldShow = listType == .exploreNewProjects && selectedCount > 0
+        bottomView.isHidden = !shouldShow
+        bottomViewHeightConstraint.constant = shouldShow ? 112 : 0
+        propertiesSelectedLabel.text = "\(selectedCount) Properties Selected"
+        propertiesSelectedCountLabel.text = "\(selectedCount)/\(maxCompareCount)"
+        let selectedProjects = selectedCompareIndexes
+            .sorted()
+            .compactMap { index -> ExploreProject? in
+                guard exploreNewProjects.indices.contains(index) else {
+                    return nil
+                }
+                return exploreNewProjects[index]
+            }
+        locationsLabel.text = selectedProjects
+            .map { $0.location }
+            .joined(separator: " | ")
+
+        let hasFirstProject = selectedProjects.indices.contains(0)
+        propertyOneImageBackView.isHidden = !hasFirstProject
+        propertyOneImgView.image = hasFirstProject
+            ? UIImage(named: selectedProjects[0].imageName)
+            : nil
+
+        let hasSecondProject = selectedProjects.indices.contains(1)
+        propertyTwoImageBackView.isHidden = !hasSecondProject
+        propertyTwoImgView.image = hasSecondProject
+            ? UIImage(named: selectedProjects[1].imageName)
+            : nil
+        view.layoutIfNeeded()
     }
     
     private func setupBreadcrumb() {
@@ -114,14 +301,12 @@ class ExplorePropertyListVC: UIViewController {
             locationStackView.removeArrangedSubview($0)
             $0.removeFromSuperview()
         }
-
         let normalColor = UIColor(hex: "#43474E")
         let lastItemColor = UIColor(hex: "#022448")
-
         for (index, item) in breadcrumbItems.enumerated() {
             let label = UILabel()
             label.text = item
-            label.font = .systemFont(ofSize: 11, weight: .bold)
+            label.font = .systemFont(ofSize: 18, weight: .semibold)
             label.textColor = index == breadcrumbItems.count - 1 ? lastItemColor : normalColor
             label.numberOfLines = 1
             label.setContentCompressionResistancePriority(.required,for: .horizontal)
@@ -151,48 +336,5 @@ class ExplorePropertyListVC: UIViewController {
                 animated: false
             )
         }
-    }
-    
-    @IBAction func backButtonAction(_ sender: Any) {
-        self.dismiss(animated: true)
-    }
-    
-    @IBAction func filterbuttonAction(_ sender: Any) {
-    }
-    
-    @IBAction func viewMorePropertiesButtonAction(_ sender: Any) {
-    }
-    
-    @IBAction func browseMapViewButtonAction(_ sender: Any) {
-    }
-    
-}
-
-
-extension ExplorePropertyListVC : UITableViewDelegate, UITableViewDataSource {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return exploreProperties.count
-    }
-    
-    func tableView(_ tableView: UITableView,cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "ExplorePropertyListTVC",for: indexPath
-        ) as! ExplorePropertyListTVC
-        let property = exploreProperties[indexPath.row]
-        cell.configure(_with: property)
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 589.25
-    }
-}
-
-
-extension ExplorePropertyListVC {
-    private func updateTableViewHeight() {
-        let rowHeight: CGFloat = 589.25
-        let totalHeight = CGFloat(exploreProperties.count) * rowHeight
-        explorePropertiesTableViewHeightConstraint.constant = totalHeight + 10
-        view.layoutIfNeeded()
     }
 }
