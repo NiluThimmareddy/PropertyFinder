@@ -27,6 +27,16 @@ class CustomTabBarController: UITabBarController {
             selectedImage: UIImage(systemName: "house.fill")
         )
 
+        // Favorites
+        let favouriteSB = UIStoryboard(name: "Favourite", bundle: nil)
+        let favouriteVC = favouriteSB.instantiateInitialViewController()!
+
+        favouriteVC.tabBarItem = UITabBarItem(
+            title: "Favourite",
+            image: UIImage(systemName: "heart"),
+            selectedImage: UIImage(systemName: "heart.fill")
+        )
+        
         // Profile
         let profileSB = UIStoryboard(name: "Profile", bundle: nil)
         let profileVC = profileSB.instantiateInitialViewController()!
@@ -37,9 +47,7 @@ class CustomTabBarController: UITabBarController {
             selectedImage: UIImage(systemName: "person.crop.circle.fill")
         )
 
-        // Favorites
-        // let favoritesSB = UIStoryboard(name: "Favorites", bundle: nil)
-        // let favoritesVC = favoritesSB.instantiateInitialViewController()!
+       
 
         // Appointments
         // let appointmentsSB = UIStoryboard(name: "Appointments", bundle: nil)
@@ -47,6 +55,7 @@ class CustomTabBarController: UITabBarController {
 
         viewControllers = [
             homeVC,
+            favouriteVC,
             profileVC
         ]
 

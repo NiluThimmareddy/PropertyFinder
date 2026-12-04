@@ -177,68 +177,51 @@ class OnboardViewController: UIViewController {
     }
 
     func setUpPageController() {
-
         onboardPageController.numberOfPages = onBoardData.count
         onboardPageController.currentPage = currentPage
     }
 
     func updateOnboardingUI() {
-
         guard onBoardData.indices.contains(currentPage) else {
             return
         }
 
         let model = onBoardData[currentPage]
-
         onBoardImage.image = UIImage(named: model.image)
         titleLabel.text = model.title
         descriptionLabel.text = model.description
-
         onboardPageController.currentPage = currentPage
-
         let isLastPage = currentPage == onBoardData.count - 1
-
         onBoardNextButton.setTitle(
             isLastPage ? "Get Started" : "Next",
             for: .normal
         )
-
         skipButton.isHidden = isLastPage
     }
 
 
     func goToNextPage() {
-
         if currentPage < onBoardData.count - 1 {
-
             currentPage += 1
-
             updateOnboardingUI()
-
         } else {
-
             navigateToHomeScreen()
         }
     }
 
 
     func goToPreviousPage() {
-
         if currentPage > 0 {
-
             currentPage -= 1
-
             updateOnboardingUI()
         }
     }
 
     @IBAction func onBoardButtonNextButtonTapped(_ sender: UIButton) {
-
         goToNextPage()
     }
 
     @IBAction func skipButtonTapped(_ sender: UIButton) {
-
         navigateToHomeScreen()
     }
 
@@ -283,12 +266,12 @@ class OnboardViewController: UIViewController {
     }
 
     func navigateToHomeScreen() {
-        guard let homeVC = UIStoryboard(name: "CustomTabBar",bundle: nil).instantiateViewController(withIdentifier: "CustomTabBarController") as? CustomTabBarController else {
+        let storyboard = UIStoryboard(name: "CustomTabBar", bundle: nil)
+        guard let homeVC = storyboard.instantiateViewController(withIdentifier: "CustomTabBarController"
+        ) as? CustomTabBarController else {
             return
         }
-
         homeVC.modalPresentationStyle = .fullScreen
-
         present(homeVC, animated: true)
     }
 }
