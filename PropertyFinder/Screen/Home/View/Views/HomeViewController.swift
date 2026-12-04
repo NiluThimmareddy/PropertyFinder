@@ -12,8 +12,8 @@ enum currencyType : String {
 }
 
 enum AppLanguage : String {
-    case english = "English"
-    case arabic = "Arabic"
+    case english = "En"
+    case arabic = "Ar"
 }
 
 
@@ -300,6 +300,11 @@ extension HomeViewController {
         
         selectPriceTypeButton.setTitle(selectedCurrency.rawValue, for: .normal)
         selectLanguageButton.setTitle(selectedLanguage.rawValue , for: .normal)
+        
+        let buttonFont = UIFont.boldSystemFont(ofSize: 11)
+
+        selectPriceTypeButton.titleLabel?.font = buttonFont
+        selectLanguageButton.titleLabel?.font = buttonFont
     }
     
     

@@ -278,5 +278,12 @@ extension PopularLocationsVC {
         
         selectPriceButton.setTitle(selectedCurrency.rawValue, for: .normal)
         selectLanguageButton.setTitle(selectedLanguage.rawValue , for: .normal)
+        
+        let buttonFont = UIFont.boldSystemFont(ofSize: 11)
+
+        selectPriceButton.titleLabel?.font = buttonFont
+        selectLanguageButton.titleLabel?.font = buttonFont
+        
+  
     }
 }
