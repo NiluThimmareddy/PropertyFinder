@@ -154,7 +154,6 @@ class ExplorePropertyListVC: UIViewController {
     
 }
 
-
 extension ExplorePropertyListVC : UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView,numberOfRowsInSection section: Int) -> Int {
         switch listType {
@@ -171,7 +170,12 @@ extension ExplorePropertyListVC : UITableViewDelegate, UITableViewDataSource {
             let cell = tableView.dequeueReusableCell(withIdentifier: "ExplorePropertyListTVC",for: indexPath
             ) as! ExplorePropertyListTVC
             let property = exploreProperties[indexPath.row]
-            cell.configure(_with: property)
+            let isInCompare = selectedCompareIndexes.contains(indexPath.row)
+            cell.configure(_with: property,isInCompare: isInCompare)
+            cell.onCompareTapped = { [weak self] in
+                guard let self = self else { return }
+                self.toggleCompareSelection(at: indexPath.row)
+            }
             return cell
         case .exploreNewProjects:
             let cell = tableView.dequeueReusableCell(withIdentifier: "ExploreNewProjectTVC",for: indexPath
@@ -260,35 +264,73 @@ extension ExplorePropertyListVC {
     }
     
     private func updateCompareView() {
+
         let selectedCount = selectedCompareIndexes.count
-        let shouldShow = listType == .exploreNewProjects && selectedCount > 0
+
+        // Show comparison view for either list type
+        let shouldShow = selectedCount > 0
+
         bottomView.isHidden = !shouldShow
         bottomViewHeightConstraint.constant = shouldShow ? 112 : 0
+
+        // Selected count
         propertiesSelectedLabel.text = "\(selectedCount) Properties Selected"
         propertiesSelectedCountLabel.text = "\(selectedCount)/\(maxCompareCount)"
-        let selectedProjects = selectedCompareIndexes
-            .sorted()
-            .compactMap { index -> ExploreProject? in
-                guard exploreNewProjects.indices.contains(index) else {
-                    return nil
+
+        // Selected property images and locations
+        var selectedImages: [String] = []
+        var selectedLocations: [String] = []
+
+        switch listType {
+
+        case .featuredProperties:
+
+            let selectedProperties = selectedCompareIndexes
+                .sorted()
+                .compactMap { index -> ExploreProperty? in
+                    guard exploreProperties.indices.contains(index) else {
+                        return nil
+                    }
+                    return exploreProperties[index]
                 }
-                return exploreNewProjects[index]
-            }
-        locationsLabel.text = selectedProjects
-            .map { $0.location }
-            .joined(separator: " | ")
 
-        let hasFirstProject = selectedProjects.indices.contains(0)
-        propertyOneImageBackView.isHidden = !hasFirstProject
-        propertyOneImgView.image = hasFirstProject
-            ? UIImage(named: selectedProjects[0].imageName)
+            selectedImages = selectedProperties.map { $0.imageName }
+            selectedLocations = selectedProperties.map { $0.location }
+
+        case .exploreNewProjects:
+
+            let selectedProjects = selectedCompareIndexes
+                .sorted()
+                .compactMap { index -> ExploreProject? in
+                    guard exploreNewProjects.indices.contains(index) else {
+                        return nil
+                    }
+                    return exploreNewProjects[index]
+                }
+
+            selectedImages = selectedProjects.map { $0.imageName }
+            selectedLocations = selectedProjects.map { $0.location }
+        }
+
+        // Display selected locations
+        locationsLabel.text = selectedLocations.joined(separator: " | ")
+
+        // First property image
+        let hasFirstImage = selectedImages.indices.contains(0)
+
+        propertyOneImageBackView.isHidden = !hasFirstImage
+        propertyOneImgView.image = hasFirstImage
+            ? UIImage(named: selectedImages[0])
             : nil
 
-        let hasSecondProject = selectedProjects.indices.contains(1)
-        propertyTwoImageBackView.isHidden = !hasSecondProject
-        propertyTwoImgView.image = hasSecondProject
-            ? UIImage(named: selectedProjects[1].imageName)
+        // Second property image
+        let hasSecondImage = selectedImages.indices.contains(1)
+
+        propertyTwoImageBackView.isHidden = !hasSecondImage
+        propertyTwoImgView.image = hasSecondImage
+            ? UIImage(named: selectedImages[1])
             : nil
+
         view.layoutIfNeeded()
     }
     

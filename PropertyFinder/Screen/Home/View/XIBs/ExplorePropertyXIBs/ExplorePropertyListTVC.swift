@@ -37,6 +37,7 @@ class ExplorePropertyListTVC: UITableViewCell {
     @IBOutlet weak var amenitiesCollectionViewHeightConstraint: NSLayoutConstraint!
     
     var features: [String] = []
+    var onCompareTapped: (() -> Void)?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -53,6 +54,7 @@ class ExplorePropertyListTVC: UITableViewCell {
     }
     
     @IBAction func compareButtonAction(_ sender: Any) {
+        onCompareTapped?()
     }
     
     @IBAction func messageButtonAction(_ sender: Any) {
@@ -61,12 +63,39 @@ class ExplorePropertyListTVC: UITableViewCell {
     @IBAction func viewDetailsButtonAction(_ sender: Any) {
     }
     
-    func configure(_with exploreProperty: ExploreProperty) {
+//    func configure(_with exploreProperty: ExploreProperty) {
+//
+//        propertyImgView.image = UIImage(named: exploreProperty.imageName)
+//
+//        featuredLabel.isHidden = !exploreProperty.isFeatured
+//
+//        photosCountButton.setTitle("\(exploreProperty.photoCount)", for: .normal)
+//
+//        categoryLabel.text = exploreProperty.category
+//        referenceIdLabel.text = exploreProperty.referenceId
+//        propertyTitleLabel.text = exploreProperty.title
+//        locationLabel.text = exploreProperty.location
+//
+//        pricingLabel.text = exploreProperty.pricing.displayPrice
+//        originalPriceLabel.text = "\(exploreProperty.pricing.originalPrice ?? 0)"
+//        paymentTermsLabel.text = exploreProperty.pricing.paymentTerms
+//
+//        bedsCountLabel.text = String(exploreProperty.specs.beds)
+//        bathsCountLabel.text = String(exploreProperty.specs.baths)
+//        areaLabel.text = exploreProperty.specs.area
+//        levelLabel.text = exploreProperty.specs.level
+//
+//        // Amenities
+//        features = exploreProperty.features
+//
+//        amenitiesCollectionView.delegate = self
+//        amenitiesCollectionView.dataSource = self
+//        amenitiesCollectionView.reloadData()
+//    }
+    func configure(_with exploreProperty: ExploreProperty, isInCompare: Bool) {
 
         propertyImgView.image = UIImage(named: exploreProperty.imageName)
-
         featuredLabel.isHidden = !exploreProperty.isFeatured
-
         photosCountButton.setTitle("\(exploreProperty.photoCount)", for: .normal)
 
         categoryLabel.text = exploreProperty.category
@@ -85,10 +114,49 @@ class ExplorePropertyListTVC: UITableViewCell {
 
         // Amenities
         features = exploreProperty.features
-
         amenitiesCollectionView.delegate = self
         amenitiesCollectionView.dataSource = self
         amenitiesCollectionView.reloadData()
+
+        // Compare button
+        updateCompareButton(isInCompare: isInCompare)
+    }
+    
+    private func updateCompareButton(isInCompare: Bool) {
+        let buttonFont = UIFont.systemFont(ofSize: 13, weight: .semibold)
+        if isInCompare {
+            compareButton.setTitle("In Compare", for: .normal)
+            compareButton.setTitleColor(.white, for: .normal)
+            compareButton.backgroundColor = UIColor(hex: "#0F766E")
+            compareButton.layer.borderWidth = 0
+            let checkImage = UIImage(systemName: "checkmark")?
+                .withConfiguration(
+                    UIImage.SymbolConfiguration(pointSize: 10, weight: .semibold)
+                )
+            compareButton.setImage(checkImage, for: .normal)
+            compareButton.tintColor = .white
+        } else {
+            compareButton.setTitle("Compare", for: .normal)
+            compareButton.setTitleColor(UIColor(hex: "#022448"), for: .normal)
+            compareButton.backgroundColor = .white
+            compareButton.layer.borderWidth = 1
+            compareButton.layer.borderColor = UIColor(hex: "#E5E7EB").cgColor
+            let plusImage = UIImage(systemName: "plus")?
+                .withConfiguration(
+                    UIImage.SymbolConfiguration(pointSize: 10, weight: .semibold)
+                )
+            compareButton.setImage(plusImage, for: .normal)
+            compareButton.tintColor = UIColor(hex: "#022448")
+        }
+        compareButton.titleLabel?.font = buttonFont
+        compareButton.semanticContentAttribute = .forceLeftToRight
+        compareButton.imageView?.contentMode = .scaleAspectFit
+        compareButton.imageEdgeInsets = UIEdgeInsets(
+            top: 0,
+            left: -3,
+            bottom: 0,
+            right: 3
+        )
     }
 }
 
