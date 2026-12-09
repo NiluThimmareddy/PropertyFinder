@@ -1643,6 +1643,9 @@
                                                                 <real key="value" value="10"/>
                                                             </userDefinedRuntimeAttribute>
                                                         </userDefinedRuntimeAttributes>
+                                                        <connections>
+                                                            <action selector="backButtonAction:" destination="yoe-rI-UFZ" eventType="touchUpInside" id="j01-Jr-vqJ"/>
+                                                        </connections>
                                                     </button>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Compare" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RHg-yT-Mrk">
                                                         <rect key="frame" x="60.000000000000007" y="19.333333333333329" width="78.666666666666686" height="21.666666666666671"/>
@@ -2219,27 +2222,27 @@
                                                 <rect key="frame" x="16" y="822.66666666666652" width="370" height="516"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="eht-eu-KOR">
-                                                        <rect key="frame" x="16" y="18.000000000000004" width="28" height="23.999999999999989"/>
+                                                        <rect key="frame" x="16" y="17.333333333333332" width="28" height="25.333333333333339"/>
                                                         <color key="backgroundColor" red="0.8980392157" green="0.93333333330000001" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                                         <color key="tintColor" red="0.0078431372550000003" green="0.14117647059999999" blue="0.28235294119999998" alpha="1" colorSpace="calibratedRGB"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" secondItem="eht-eu-KOR" secondAttribute="height" id="359-4A-Jxd"/>
                                                             <constraint firstAttribute="height" constant="28" id="ijg-Ye-vEo"/>
                                                         </constraints>
-                                                        <imageReference key="image" image="gearshape" catalog="system" symbolScale="small"/>
+                                                        <imageReference key="image" image="checkmark.seal" catalog="system" symbolScale="small"/>
                                                         <userDefinedRuntimeAttributes>
                                                             <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                                                 <real key="value" value="5"/>
                                                             </userDefinedRuntimeAttribute>
                                                         </userDefinedRuntimeAttributes>
                                                     </imageView>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Space &amp; Property Details" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uet-N0-3Z8">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Key Amenities" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uet-N0-3Z8">
                                                         <rect key="frame" x="52" y="19" width="302" height="21.666666666666671"/>
                                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
                                                         <color key="textColor" red="0.043137254899999998" green="0.10980392160000001" blue="0.18823529410000001" alpha="1" colorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="USABLE FLOOR AREA" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="30G-Fg-aWw">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="BALCONY &amp; TERRACE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="30G-Fg-aWw">
                                                         <rect key="frame" x="16" y="56" width="338" height="12"/>
                                                         <fontDescription key="fontDescription" type="boldSystem" pointSize="10"/>
                                                         <color key="textColor" red="0.4549019608" green="0.46666666670000001" blue="0.49803921569999998" alpha="1" colorSpace="calibratedRGB"/>
@@ -2474,6 +2477,9 @@
                             <constraint firstItem="lPl-WP-JPu" firstAttribute="bottom" secondItem="6Dh-xN-kmk" secondAttribute="bottom" id="of6-rm-DBk"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="backButton" destination="Z4u-E6-KxQ" id="62t-0P-pk6"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="MCC-dC-V3i" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -2489,8 +2495,8 @@
         <image name="banknote" catalog="system" width="128" height="82"/>
         <image name="bell" catalog="system" width="121" height="128"/>
         <image name="building.2" catalog="system" width="116" height="128"/>
+        <image name="checkmark.seal" catalog="system" width="128" height="128"/>
         <image name="chevron.down" catalog="system" width="128" height="75"/>
-        <image name="gearshape" catalog="system" width="128" height="128"/>
         <image name="globe.americas.fill" catalog="system" width="128" height="128"/>
         <image name="ic_logo" width="13" height="10.5"/>
         <image name="ic_mapIcon" width="5.5" height="7"/>

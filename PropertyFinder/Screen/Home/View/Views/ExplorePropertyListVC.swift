@@ -150,6 +150,9 @@ class ExplorePropertyListVC: UIViewController {
     }
     
     @IBAction func viewComparisonButtonAction(_ sender: Any) {
+        let storyboard = storyboard?.instantiateViewController(withIdentifier: "ComparedPropertiesListVC") as! ComparedPropertiesListVC
+        storyboard.modalPresentationStyle = .fullScreen
+        present(storyboard, animated: true)
     }
     
 }

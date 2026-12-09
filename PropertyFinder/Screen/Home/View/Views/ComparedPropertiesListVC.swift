@@ -9,6 +9,7 @@ import UIKit
 
 class ComparedPropertiesListVC: UIViewController {
 
+    @IBOutlet weak var backButton: UIButton!
     
     
     
@@ -19,6 +20,9 @@ class ComparedPropertiesListVC: UIViewController {
 
     }
 
+    @IBAction func backButtonAction(_ sender: Any) {
+        self.dismiss(animated: true)
+    }
     
     
     
