@@ -47,9 +47,9 @@ class ExplorePropertyListVC: UIViewController {
     private var selectedCompareIndexes: Set<Int> = []
     
     let exploreProperties: [ExploreProperty] = [
-        ExploreProperty(imageName: "ic_explore3",isFeatured: true,photoCount: 18,category: "LUXURY PENTHOUSE",
+        ExploreProperty(id: "1", imageName: "ic_explore3",isFeatured: true,photoCount: 18,category: "LUXURY PENTHOUSE",
             referenceId: "ID: #LP-9042",title: "Modern Luxury Penthouse in Abu Roummaneh",location: "Abu Roummaneh, Damascus",
-            pricing: PropertyPricing(price: 850000000,displayPrice: "850,000,000",originalPrice: 850000,
+                        pricing: PropertyPricing(id: "2", price: 850000000,displayPrice: "850,000,000",originalPrice: 850000,
                 paymentTerms: "$65,400 USD • Ready to Immediate Transfer"
             ),
             specs: PropertySpecs(
@@ -67,10 +67,10 @@ class ExplorePropertyListVC: UIViewController {
             ]
         ),
         
-        ExploreProperty(imageName: "ic_popularLocation3",isFeatured: true,photoCount: 24,category: "LUXURY VILLA",
+        ExploreProperty(id: "3", imageName: "ic_popularLocation3",isFeatured: true,photoCount: 24,category: "LUXURY VILLA",
             referenceId: "ID: #LV-8829",title: "Coastal Garden Villa with Panoramic Sea View",location: "Al Rimal Al Shamali, Latakia",
             pricing: PropertyPricing(
-                price: 12000000, // Using the main figure, adjust to cents if needed
+                id: "1", price: 12000000, // Using the main figure, adjust to cents if needed
                 displayPrice: "12,000,000",
                 originalPrice: 120000,
                 paymentTerms: "$15,270 USD • Ready to Immediate Transfer"
@@ -90,10 +90,10 @@ class ExplorePropertyListVC: UIViewController {
             ]
         ),
         
-        ExploreProperty(imageName: "ic_property2",isFeatured: true,photoCount: 12,category: "MODERN DUPLEX",
+        ExploreProperty(id: "4", imageName: "ic_property2",isFeatured: true,photoCount: 12,category: "MODERN DUPLEX",
             referenceId: "ID: #MD-7712",title: "Spacious Family Duplex in Al-Malki",location: "Al Malki, Damascus",
             pricing: PropertyPricing(
-                price: 490000000,
+                id: "2", price: 490000000,
                 displayPrice: "490,000,000",
                 originalPrice: 490000,
                 paymentTerms: "$67,500 USD • Ready to Immediate Transfer"
@@ -115,11 +115,11 @@ class ExplorePropertyListVC: UIViewController {
     ]
     
     var exploreNewProjects: [ExploreProject] = [
-        ExploreProject(imageName: "ic_explore1",statusBadge: "Available",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
+        ExploreProject(id: "1", imageName: "ic_explore1",statusBadge: "Available",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
             startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",
             deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false),
-        ExploreProject(imageName: "ic_explore3",statusBadge: "Under Construction",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false),
-        ExploreProject(imageName: "ic_property2",statusBadge: "Off - Plan",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
+        ExploreProject(id: "2", imageName: "ic_explore3",statusBadge: "Under Construction",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false),
+        ExploreProject(id: "", imageName: "ic_property2",statusBadge: "Off - Plan",photoCount: 18,developerName: "MODERN LIVING DEVELOPERS",projectName: "Skyline Horizon Residences",location: "Al Maza, Damascus",
             startingPrice: "$310,000",priceNote: "cash or finance",unitTypes: "2 Bed | 3 Bed | 4 Bed",
             deliveryDate: "Q3 2026",paymentPlan: "Flexible Payment Plan",isInCompare: false
         )

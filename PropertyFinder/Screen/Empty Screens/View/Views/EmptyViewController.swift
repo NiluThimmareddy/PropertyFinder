@@ -63,27 +63,8 @@ class EmptyViewController: UIViewController {
     }
     
     @IBAction func emptyActionButtonTapped(_ sender: UIButton) {
-        
-//        currentIndex = currentIndex + 1
-//        
-//        if currentIndex < emptyScreenData.count{
-//            updateEmptyScreens()
-//            
-//        }else{
-//            currentIndex = 0
-//            updateEmptyScreens()
-//        }
-        
-//        switch currentIndex {
-//       
-//        case 2:
-//            // search page
-//        default :
-//            
-//            // present Properties page
-//            
-//            break
-//        }
+        //later set expolre property page
+        dismiss(animated: true)
     }
     
     @IBAction func backToSearchButtonTapped(_ sender: UIButton) {
