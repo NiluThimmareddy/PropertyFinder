@@ -51,7 +51,7 @@ class ExplorePropertyListTVC: UITableViewCell {
             layout.estimatedItemSize = .zero
         }
         
-//        favouriteButton.tintColor = .systemRed
+        favouriteButton.tintColor = .systemRed
     }
 
     @IBAction func favouriteButtonAction(_ sender: Any) {

@@ -187,7 +187,8 @@ extension HomeViewController : UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView,cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "FeaturedPropertiesTVC") as! FeaturedPropertiesTVC
-        let featured = featuredProperties[indexPath.row]
+        
+        let featured = featuredProperties[indexPath.row]        
         cell.configure(_with: featured)
         return cell
     }

@@ -9,6 +9,7 @@ import UIKit
 enum FavouriteItem : Codable{
     case ExploreProject(ExploreProject)
     case ExploreProperty(ExploreProperty)
+    case featuredProperty(FeaturedProperty)
     
     var id: String {
 
@@ -19,6 +20,8 @@ enum FavouriteItem : Codable{
 
             case .ExploreProperty(let property):
                 return "property_\(property.id)"
+            case .featuredProperty(let fproperty):
+                return "Featured property_\(fproperty.referenceId)"
             }
         }
 }
@@ -113,8 +116,10 @@ extension FavouritesVC : UITableViewDelegate, UITableViewDataSource{
                 if !FavouritesManager.shared.isFavourite(FavouriteItem.ExploreProject(project)) {
                     self.favouritesTableView.performBatchUpdates {
                         self.favouritesTableView.deleteRows(at: [indexPath], with: .automatic)
+                        self.updateTableViewHeight()
                     } completion: { _ in
                         self.favouritesTableView.reloadData()
+                        self.updateTableViewHeight()
                     }
      
                 }
@@ -147,6 +152,29 @@ extension FavouritesVC : UITableViewDelegate, UITableViewDataSource{
             }
             cell.configure(_with: property, isInCompare: false)
             return cell
+        case .featuredProperty(let fproject):
+            guard let cell = tableView.dequeueReusableCell(
+                withIdentifier: "FeaturedPropertiesTVC",
+                for: indexPath
+            ) as? FeaturedPropertiesTVC else {
+                print("Failed to dequeue FeaturedPropertiesTVC")
+                return UITableViewCell()
+            }
+            
+            cell.onFavouriteTapped = {
+                guard let indexPath = self.favouritesTableView.indexPath(for: cell) else { return }
+                if !FavouritesManager.shared.isFavourite(FavouriteItem.featuredProperty(fproject)) {
+                    self.favouritesTableView.performBatchUpdates {
+                        self.favouritesTableView.deleteRows(at: [indexPath], with: .automatic)
+                    } completion: { _ in
+                        self.favouritesTableView.reloadData()
+                    }
+     
+                }
+            }
+            
+            cell.configure(_with: fproject)
+            return cell
         }
     }
 }
@@ -157,6 +185,11 @@ extension FavouritesVC {
                                             forCellReuseIdentifier: "ExplorePropertyListTVC")
         favouritesTableView.register(UINib(nibName: "ExploreNewProjectTVC", bundle: nil),
                                             forCellReuseIdentifier: "ExploreNewProjectTVC")
+        
+        favouritesTableView.register(UINib(nibName: "FeaturedPropertiesTVC", bundle: nil),
+                                            forCellReuseIdentifier: "FeaturedPropertiesTVC")
+        
+        
         favouritesTableView.isScrollEnabled = false
         favouritesTableView.rowHeight = UITableView.automaticDimension
         updateTableViewHeight()
@@ -175,6 +208,9 @@ extension FavouritesVC {
 
             case .ExploreProperty:
                 totalHeight += 587.75
+            case .featuredProperty:
+                totalHeight += 453.75
+                
             }
         }
 
