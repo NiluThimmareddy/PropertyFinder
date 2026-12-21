@@ -75,9 +75,9 @@ class HomeViewController: UIViewController {
     ]
     
     let exploreNewProjects: [ExploreNewProject] = [
-        ExploreNewProject(imageName: "ic_explore1",deliveryDate: "Q3 2026 Delivery",developerName: "Levant Urban Developments",projectName: "Skyline Horizon Residences",location: "Kafarsouseh, Damascus"),
-        ExploreNewProject(imageName: "ic_explore2",deliveryDate: "Under Construction",developerName: "Damascus Heritage Living",projectName: "The Old City Gardens",location: "Bab Sharqi Perimeter, Damascus"),
-        ExploreNewProject(imageName: "ic_explore3",deliveryDate: "Ready to Move",developerName: "Syria Coastline Builders",projectName: "Latakia Blue Towers",location: "Corniche West, Latakia")
+        ExploreNewProject(id: "11", imageName: "ic_explore1",deliveryDate: "Q3 2026 Delivery",developerName: "Levant Urban Developments",projectName: "Skyline Horizon Residences",location: "Kafarsouseh, Damascus"),
+        ExploreNewProject(id: "22", imageName: "ic_explore2",deliveryDate: "Under Construction",developerName: "Damascus Heritage Living",projectName: "The Old City Gardens",location: "Bab Sharqi Perimeter, Damascus"),
+        ExploreNewProject(id: "33", imageName: "ic_explore3",deliveryDate: "Ready to Move",developerName: "Syria Coastline Builders",projectName: "Latakia Blue Towers",location: "Corniche West, Latakia")
     ]
     
     private var normalSearchStackHeight: CGFloat = 0
@@ -153,6 +153,7 @@ extension HomeViewController : UICollectionViewDelegate, UICollectionViewDataSou
         if collectionView == popularLocationsCollectionView {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "PopularLocationsCVC", for: indexPath) as! PopularLocationsCVC
             let locations = popularLocations[indexPath.row]
+            
             cell.configure(_with: locations)
             return cell
         } else if collectionView == exploreNewProjectCollectionView {
@@ -189,7 +190,8 @@ extension HomeViewController : UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView,cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "FeaturedPropertiesTVC") as! FeaturedPropertiesTVC
-        let featured = featuredProperties[indexPath.row]
+        
+        let featured = featuredProperties[indexPath.row]        
         cell.configure(_with: featured)
         return cell
     }

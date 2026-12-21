@@ -38,7 +38,9 @@ class ExplorePropertyListTVC: UITableViewCell {
     
     var features: [String] = []
     var onCompareTapped: (() -> Void)?
+    var onFavouriteTapped: (() -> Void)?
     
+    var favouriteItem : FavouriteItem?
     override func awakeFromNib() {
         super.awakeFromNib()
         backView.addLightShadow()
@@ -48,9 +50,19 @@ class ExplorePropertyListTVC: UITableViewCell {
         if let layout = amenitiesCollectionView.collectionViewLayout as? UICollectionViewFlowLayout {
             layout.estimatedItemSize = .zero
         }
+        
+        favouriteButton.tintColor = .systemRed
     }
 
     @IBAction func favouriteButtonAction(_ sender: Any) {
+        guard let item = favouriteItem else { return }
+        FavouritesManager.shared.toggleFavourite(item)
+        
+        let isFavourite = FavouritesManager.shared.isFavourite(item)
+        
+        updateFavouriteButton(isFavourite: isFavourite)
+        
+        onFavouriteTapped?()
     }
     
     @IBAction func compareButtonAction(_ sender: Any) {
@@ -93,7 +105,7 @@ class ExplorePropertyListTVC: UITableViewCell {
 //        amenitiesCollectionView.reloadData()
 //    }
     func configure(_with exploreProperty: ExploreProperty, isInCompare: Bool) {
-
+        favouriteItem = .ExploreProperty(exploreProperty)
         propertyImgView.image = UIImage(named: exploreProperty.imageName)
         featuredLabel.isHidden = !exploreProperty.isFeatured
         photosCountButton.setTitle("\(exploreProperty.photoCount)", for: .normal)
@@ -120,6 +132,19 @@ class ExplorePropertyListTVC: UITableViewCell {
 
         // Compare button
         updateCompareButton(isInCompare: isInCompare)
+        let isFavourite = FavouritesManager.shared.isFavourite(.ExploreProperty(exploreProperty))
+        updateFavouriteButton(isFavourite: isFavourite)
+    }
+    
+    private func updateFavouriteButton(isFavourite : Bool){
+        let imageName = isFavourite ? "heart.fill" : "heart"
+        
+        let config = UIImage.SymbolConfiguration(scale: .small)
+        
+        let image = UIImage(systemName: imageName)?.applyingSymbolConfiguration(config)
+        favouriteButton.setImage(UIImage(systemName: imageName), for: .normal)
+        
+        favouriteButton.tintColor = .systemRed
     }
     
     private func updateCompareButton(isInCompare: Bool) {

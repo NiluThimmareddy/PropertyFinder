@@ -8,6 +8,7 @@
 import Foundation
 
 struct ExploreProperty: Codable {
+    let id: String
     let imageName: String
     let isFeatured: Bool
     let photoCount: Int
@@ -23,6 +24,7 @@ struct ExploreProperty: Codable {
 }
 
 struct PropertyPricing: Codable {
+    let id: String
     let price: Int
     let displayPrice: String
     let originalPrice: Int?
