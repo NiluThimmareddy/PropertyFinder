@@ -104,6 +104,9 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func searchPropertiesButtonAction(_ sender: Any) {
+        let storyboard = storyboard?.instantiateViewController(withIdentifier: "SearchResultsVC") as! SearchResultsVC
+        storyboard.modalPresentationStyle = .fullScreen
+        present(storyboard, animated: true)
     }
     
     @IBAction func viewAllPopularLocationsButtonAction(_ sender: Any) {

@@ -43,7 +43,7 @@ class ExplorePropertyListVC: UIViewController {
     var breadcrumbItems: [String] = []
     var listType: ExplorePropertyListType = .featuredProperties
 
-    private let maxCompareCount = 3
+    private let maxCompareCount = 2
     private var selectedCompareIndexes: Set<Int> = []
     
     let exploreProperties: [ExploreProperty] = [
