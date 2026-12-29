@@ -1,0 +1,126 @@
+
+{
+  "exploreNewProjects": [
+    {
+      "id": "11",
+      "imageName": "ic_explore1",
+      "deliveryDate": "Q3 2026 Delivery",
+      "developerName": "Levant Urban Developments",
+      "projectName": "Skyline Horizon Residences",
+      "location": "Kafarsouseh, Damascus"
+    },
+    {
+      "id": "22",
+      "imageName": "ic_explore2",
+      "deliveryDate": "Under Construction",
+      "developerName": "Damascus Heritage Living",
+      "projectName": "The Old City Gardens",
+      "location": "Bab Sharqi Perimeter, Damascus"
+    },
+    {
+      "id": "33",
+      "imageName": "ic_explore3",
+      "deliveryDate": "Ready to Move",
+      "developerName": "Syria Coastline Builders",
+      "projectName": "Latakia Blue Towers",
+      "location": "Corniche West, Latakia"
+    },
+    {
+      "id": "44",
+      "imageName": "ic_explore4",
+      "deliveryDate": "Q1 2027 Delivery",
+      "developerName": "Urban Living Syria",
+      "projectName": "Mezzeh Heights",
+      "location": "Mezzeh, Damascus"
+    },
+    {
+      "id": "55",
+      "imageName": "ic_explore5",
+      "deliveryDate": "Under Construction",
+      "developerName": "Golden Gate Developers",
+      "projectName": "Malki Royal Gardens",
+      "location": "Malki, Damascus"
+    },
+    {
+      "id": "66",
+      "imageName": "ic_explore6",
+      "deliveryDate": "Q2 2027 Delivery",
+      "developerName": "Coastal Dreams Group",
+      "projectName": "Mediterranean Pearl",
+      "location": "Al Hamidiya, Tartus"
+    },
+    {
+      "id": "77",
+      "imageName": "ic_explore7",
+      "deliveryDate": "Ready to Move",
+      "developerName": "Aleppo Modern Estates",
+      "projectName": "Shahba Residence",
+      "location": "Shahba, Aleppo"
+    },
+    {
+      "id": "88",
+      "imageName": "ic_explore8",
+      "deliveryDate": "Q4 2026 Delivery",
+      "developerName": "Homs Property Group",
+      "projectName": "Green Valley Homes",
+      "location": "Al Waer, Homs"
+    },
+    {
+      "id": "99",
+      "imageName": "ic_explore9",
+      "deliveryDate": "Under Construction",
+      "developerName": "Levant City Builders",
+      "projectName": "Damascus Business Square",
+      "location": "Baramkeh, Damascus"
+    },
+    {
+      "id": "100",
+      "imageName": "ic_explore10",
+      "deliveryDate": "Q2 2027 Delivery",
+      "developerName": "Blue Horizon Developments",
+      "projectName": "Azure Coast Residences",
+      "location": "Corniche, Latakia"
+    },
+    {
+      "id": "111",
+      "imageName": "ic_explore11",
+      "deliveryDate": "Ready to Move",
+      "developerName": "Heritage Homes Syria",
+      "projectName": "Damascus Courtyard Villas",
+      "location": "Abu Rummaneh, Damascus"
+    },
+    {
+      "id": "122",
+      "imageName": "ic_explore12",
+      "deliveryDate": "Q1 2027 Delivery",
+      "developerName": "Modern Habitat Group",
+      "projectName": "Al Furqan Living",
+      "location": "Al Furqan, Aleppo"
+    },
+    {
+      "id": "133",
+      "imageName": "ic_explore13",
+      "deliveryDate": "Under Construction",
+      "developerName": "Capital View Developers",
+      "projectName": "Capital Garden Towers",
+      "location": "Kafarsouseh, Damascus"
+    },
+    {
+      "id": "144",
+      "imageName": "ic_explore14",
+      "deliveryDate": "Q3 2027 Delivery",
+      "developerName": "Syria Waterfront Properties",
+      "projectName": "Sunset Bay Villas",
+      "location": "Al Ziraa, Latakia"
+    },
+    {
+      "id": "155",
+      "imageName": "ic_explore15",
+      "deliveryDate": "Ready to Move",
+      "developerName": "Levant Luxury Estates",
+      "projectName": "Royal Residence",
+      "location": "Mazzeh Villas, Damascus"
+    }
+  ]
+}
+

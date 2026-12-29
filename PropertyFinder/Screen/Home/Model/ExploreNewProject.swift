@@ -8,6 +8,7 @@
 import Foundation
 
 struct ExploreNewProject: Codable {
+    let id: String
     let imageName: String
     let deliveryDate: String
     let developerName: String
@@ -18,6 +19,7 @@ struct ExploreNewProject: Codable {
 import Foundation
 
 struct ExploreProject: Codable {
+    let id: String
     let imageName: String
     let statusBadge: String?
     let photoCount: Int

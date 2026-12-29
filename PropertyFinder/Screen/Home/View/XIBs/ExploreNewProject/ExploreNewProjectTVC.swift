@@ -26,14 +26,28 @@ class ExploreNewProjectTVC: UITableViewCell {
     @IBOutlet weak var favouriteButton: UIButton!
     
     var onCompareTapped: (() -> Void)?
+    var onFavouriteTapped: (() -> Void)?
+    
+    var favouriteItem : FavouriteItem?
     
     override func awakeFromNib() {
         super.awakeFromNib()
         backView.addLightShadow()
         propertyImgView.roundTopCorners()
+        
+        favouriteButton.tintColor = .systemRed
     }
     
     @IBAction func favouriteButtonAction(_ sender: Any) {
+        
+        guard let item = favouriteItem else { return }
+        FavouritesManager.shared.toggleFavourite(item)
+        
+        let isFavourite = FavouritesManager.shared.isFavourite(item)
+        
+        updateFavouriteButton(isFavourite: isFavourite)
+        
+        onFavouriteTapped?()
     }
     
     @IBAction func viewPropertyDetailsButtonAction(_ sender: Any) {
@@ -44,6 +58,7 @@ class ExploreNewProjectTVC: UITableViewCell {
     }
     
     func configure(_with explore : ExploreProject) {
+        favouriteItem = .ExploreProject(explore)
         propertyImgView.image = UIImage(named: explore.imageName)
         isFeaturedLabel.text = explore.statusBadge
         photoCountButton.setTitle("\(explore.photoCount)", for: .normal)
@@ -127,6 +142,20 @@ class ExploreNewProjectTVC: UITableViewCell {
         } else {
             isFeaturedView.isHidden = true
         }
+        
+        let isFavourite = FavouritesManager.shared.isFavourite(.ExploreProject(explore))
+        updateFavouriteButton(isFavourite: isFavourite)
+    }
+    
+    private func updateFavouriteButton(isFavourite : Bool){
+        let imageName = isFavourite ? "heart.fill" : "heart"
+        
+        let config = UIImage.SymbolConfiguration(scale: .small)
+        
+        let image = UIImage(systemName: imageName)?.applyingSymbolConfiguration(config)
+        favouriteButton.setImage(image, for: .normal)
+       
+        favouriteButton.tintColor = .systemRed
     }
     
 }

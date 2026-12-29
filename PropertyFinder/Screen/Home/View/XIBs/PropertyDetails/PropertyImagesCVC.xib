@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="PropertyImagesCVC" customModule="PropertyFinder" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="358" height="200"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="358" height="200"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ch2-oh-yje">
+                        <rect key="frame" x="0.0" y="0.0" width="358" height="200"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="K1X-Q3-b4p">
+                                <rect key="frame" x="0.0" y="0.0" width="358" height="200"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="10"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="K1X-Q3-b4p" firstAttribute="top" secondItem="ch2-oh-yje" secondAttribute="top" id="gf4-51-ohu"/>
+                            <constraint firstAttribute="trailing" secondItem="K1X-Q3-b4p" secondAttribute="trailing" id="ouL-vg-icZ"/>
+                            <constraint firstItem="K1X-Q3-b4p" firstAttribute="leading" secondItem="ch2-oh-yje" secondAttribute="leading" id="seH-fv-YK5"/>
+                            <constraint firstAttribute="bottom" secondItem="K1X-Q3-b4p" secondAttribute="bottom" id="uE1-Ah-kZT"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                <real key="value" value="10"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="ch2-oh-yje" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="9t5-P2-7LV"/>
+                <constraint firstItem="ch2-oh-yje" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="AfK-Ex-7s2"/>
+                <constraint firstAttribute="bottom" secondItem="ch2-oh-yje" secondAttribute="bottom" id="mko-CD-jQ8"/>
+                <constraint firstAttribute="trailing" secondItem="ch2-oh-yje" secondAttribute="trailing" id="yEn-C6-7SO"/>
+            </constraints>
+            <connections>
+                <outlet property="backView" destination="ch2-oh-yje" id="XUZ-FS-BiX"/>
+                <outlet property="propertyImgView" destination="K1X-Q3-b4p" id="GmW-f3-HvD"/>
+            </connections>
+            <point key="canvasLocation" x="-202" y="94"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

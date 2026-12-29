@@ -36,12 +36,23 @@ extension NotificationViewController {
     func showEmptyState(){
         if  notificationData.isEmpty {
             // call empty state page
+           
+                let storyboard = UIStoryboard(name: "Empty", bundle: nil)
             
-            let storyboard = UIStoryboard(name: "Empty", bundle: nil)
-            let vc = storyboard.instantiateViewController(withIdentifier: "EmptyViewController") as! EmptyViewController
-            vc.modalPresentationStyle = .overFullScreen
-            vc.currentIndex = 1
-            self.present(vc, animated: true, completion: nil)
+            guard  let vc = storyboard.instantiateViewController(withIdentifier: "EmptyViewController") as? EmptyViewController else {
+                return
+            }
+                vc.modalPresentationStyle = .overFullScreen
+                vc.currentIndex = 1
+            
+            guard let presentingVC = self.presentingViewController else {
+                return
+            }
+            
+            self.dismiss(animated: true){
+                presentingVC.present(vc, animated: true, completion: nil)
+            }
+            
         }else{
            // load tableview data
         }

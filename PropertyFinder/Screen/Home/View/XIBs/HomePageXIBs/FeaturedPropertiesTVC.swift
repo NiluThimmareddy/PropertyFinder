@@ -24,19 +24,39 @@ class FeaturedPropertiesTVC: UITableViewCell {
     @IBOutlet weak var propertySQFTLabel: UILabel!
     @IBOutlet weak var propertyDetailsButton: UIButton!
     
+    var onFavouriteTapped: (() -> Void)?
+    var favouriteItem : FavouriteItem?
+    var onPropertyDetailsTapped: ((FeaturedProperty) -> Void)?
+    var featuredProperty: FeaturedProperty?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         backView.addLightShadow()
         propertyImgView.roundTopCorners()
+        favouriteButton.tintColor = .systemRed
     }
     
     @IBAction func favouriteButtonAction(_ sender: Any) {
+        guard let item = favouriteItem else { return }
+        FavouritesManager.shared.toggleFavourite(item)
+        
+        let isFavourite = FavouritesManager.shared.isFavourite(item)
+        
+        updateFavouriteButton(isFavourite: isFavourite)
+        
+        onFavouriteTapped?()
     }
     
     @IBAction func propertyDetailsButtonAction(_ sender: Any) {
+        guard let featured = featuredProperty else { return }
+        onPropertyDetailsTapped?(featured)
     }
     
     func configure(_with featured : FeaturedProperty) {
+        
+        featuredProperty = featured
+        favouriteItem = .featuredProperty(featured)
+        favouriteItem = .featuredProperty(featured)
         propertyImgView.image = UIImage(named: featured.imageName)
         propertyImagesCountLabel.text = "\(featured.imageCount)"
         propertyPriceLabel.text = "$\(featured.price)"
@@ -46,5 +66,19 @@ class FeaturedPropertiesTVC: UITableViewCell {
         bedsCountLabel.text = "\(featured.beds) Beds"
         bathsCountLabel.text = "\(featured.baths) Baths"
         propertySQFTLabel.text = "\(featured.areaSqFt)sqft"
+        
+        let isFavourite = FavouritesManager.shared.isFavourite(.featuredProperty(featured))
+        updateFavouriteButton(isFavourite: isFavourite)
+    }
+    
+    private func updateFavouriteButton(isFavourite : Bool){
+        let imageName = isFavourite ? "heart.fill" : "heart"
+        
+        let config = UIImage.SymbolConfiguration(scale: .small)
+        
+        let image = UIImage(systemName: imageName)?.applyingSymbolConfiguration(config)
+        favouriteButton.setImage(image, for: .normal)
+       
+        favouriteButton.tintColor = .systemRed
     }
 }
