@@ -190,9 +190,15 @@ extension HomeViewController : UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView,cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "FeaturedPropertiesTVC") as! FeaturedPropertiesTVC
-        
         let featured = featuredProperties[indexPath.row]        
         cell.configure(_with: featured)
+        cell.onPropertyDetailsTapped = { [weak self] featured in
+            let storyboard = UIStoryboard(name: "Home", bundle: nil)
+            let vc = storyboard.instantiateViewController(withIdentifier: "PropertyDetailsVC") as! PropertyDetailsVC
+            vc.featuredProperty = featured
+            vc.modalPresentationStyle = .fullScreen
+            self?.present(vc, animated: true)
+        }
         return cell
     }
     

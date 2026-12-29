@@ -25,8 +25,10 @@ class FeaturedPropertiesTVC: UITableViewCell {
     @IBOutlet weak var propertyDetailsButton: UIButton!
     
     var onFavouriteTapped: (() -> Void)?
-    
     var favouriteItem : FavouriteItem?
+    var onPropertyDetailsTapped: ((FeaturedProperty) -> Void)?
+    var featuredProperty: FeaturedProperty?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         backView.addLightShadow()
@@ -46,9 +48,14 @@ class FeaturedPropertiesTVC: UITableViewCell {
     }
     
     @IBAction func propertyDetailsButtonAction(_ sender: Any) {
+        guard let featured = featuredProperty else { return }
+        onPropertyDetailsTapped?(featured)
     }
     
     func configure(_with featured : FeaturedProperty) {
+        
+        featuredProperty = featured
+        favouriteItem = .featuredProperty(featured)
         favouriteItem = .featuredProperty(featured)
         propertyImgView.image = UIImage(named: featured.imageName)
         propertyImagesCountLabel.text = "\(featured.imageCount)"

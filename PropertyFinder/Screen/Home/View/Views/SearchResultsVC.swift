@@ -53,9 +53,9 @@ class SearchResultsVC: UIViewController {
     private var selectedCompareIndexes: Set<Int> = []
     
     let exploreProperties: [ExploreProperty] = [
-        ExploreProperty(imageName: "ic_explore3",isFeatured: true,photoCount: 18,category: "LUXURY PENTHOUSE",
+        ExploreProperty(id: "3", imageName: "ic_explore3",isFeatured: true,photoCount: 18,category: "LUXURY PENTHOUSE",
             referenceId: "ID: #LP-9042",title: "Modern Luxury Penthouse in Abu Roummaneh",location: "Abu Roummaneh, Damascus",
-            pricing: PropertyPricing(price: 850000000,displayPrice: "850,000,000",originalPrice: 850000,
+                        pricing: PropertyPricing(id: "3", price: 850000000,displayPrice: "850,000,000",originalPrice: 850000,
                 paymentTerms: "$65,400 USD • Ready to Immediate Transfer"
             ),
             specs: PropertySpecs(
@@ -73,10 +73,10 @@ class SearchResultsVC: UIViewController {
             ]
         ),
         
-        ExploreProperty(imageName: "ic_popularLocation3",isFeatured: true,photoCount: 24,category: "LUXURY VILLA",
+        ExploreProperty(id: "2", imageName: "ic_popularLocation3",isFeatured: true,photoCount: 24,category: "LUXURY VILLA",
             referenceId: "ID: #LV-8829",title: "Coastal Garden Villa with Panoramic Sea View",location: "Al Rimal Al Shamali, Latakia",
             pricing: PropertyPricing(
-                price: 12000000, // Using the main figure, adjust to cents if needed
+                id: "2", price: 12000000, // Using the main figure, adjust to cents if needed
                 displayPrice: "12,000,000",
                 originalPrice: 120000,
                 paymentTerms: "$15,270 USD • Ready to Immediate Transfer"
@@ -96,10 +96,10 @@ class SearchResultsVC: UIViewController {
             ]
         ),
         
-        ExploreProperty(imageName: "ic_property2",isFeatured: true,photoCount: 12,category: "MODERN DUPLEX",
+        ExploreProperty(id: "", imageName: "ic_property2",isFeatured: true,photoCount: 12,category: "MODERN DUPLEX",
             referenceId: "ID: #MD-7712",title: "Spacious Family Duplex in Al-Malki",location: "Al Malki, Damascus",
             pricing: PropertyPricing(
-                price: 490000000,
+                id: "3", price: 490000000,
                 displayPrice: "490,000,000",
                 originalPrice: 490000,
                 paymentTerms: "$67,500 USD • Ready to Immediate Transfer"
