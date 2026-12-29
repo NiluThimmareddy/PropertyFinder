@@ -57,8 +57,12 @@
                                                                 <rect key="frame" x="307" y="10.666666666666657" width="70" height="32"/>
                                                                 <color key="backgroundColor" red="0.67450980390000004" green="0.80392156859999997" blue="0.97647058819999999" alpha="0.10000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                                 <constraints>
-                                                                    <constraint firstAttribute="width" constant="70" id="1VP-cz-0Qg"/>
-                                                                    <constraint firstAttribute="height" constant="32" id="MBC-eK-gsA"/>
+                                                                    <constraint firstAttribute="width" constant="70" id="1VP-cz-0Qg">
+                                                                        <variation key="heightClass=regular-widthClass=regular" constant="90"/>
+                                                                    </constraint>
+                                                                    <constraint firstAttribute="height" constant="32" id="MBC-eK-gsA">
+                                                                        <variation key="heightClass=regular-widthClass=regular" constant="45"/>
+                                                                    </constraint>
                                                                 </constraints>
                                                                 <state key="normal" title="Button"/>
                                                                 <buttonConfiguration key="configuration" style="plain" title="Skip">

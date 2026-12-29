@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct OnboardModel{
+struct OnboardModel : Codable {
     let image : String
     let title : String
     let description : String

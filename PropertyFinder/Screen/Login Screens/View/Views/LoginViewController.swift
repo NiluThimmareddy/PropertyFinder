@@ -281,6 +281,8 @@ class LoginViewController: UIViewController {
         print("OTP Resent")
     }
     
+    
+    
     @IBAction func loginButtonTapped(_ sender: UIButton) {
         
         let enteredEmailId = loginEmailTextField.text ?? ""

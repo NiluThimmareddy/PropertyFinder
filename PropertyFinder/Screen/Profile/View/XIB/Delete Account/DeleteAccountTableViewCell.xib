@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="106" id="KGk-i7-Jjw" customClass="DeleteAccountTableViewCell" customModule="PropertyFinder" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="80"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vqm-eO-ujv">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="80"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="xmark.circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="06t-us-n5q">
+                                <rect key="frame" x="0.0" y="5.6666666666666661" width="15" height="13.66666666666667"/>
+                                <color key="tintColor" red="0.72941176470000002" green="0.1019607843" blue="0.1019607843" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="15" id="Qm1-mO-nTb"/>
+                                    <constraint firstAttribute="width" secondItem="06t-us-n5q" secondAttribute="height" id="pQ7-ce-LM7"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Saved Properties &amp; Search Alerts" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vM0-NC-bmH">
+                                <rect key="frame" x="27" y="5" width="277" height="15"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="12"/>
+                                <color key="textColor" red="0.043137254899999998" green="0.10980392160000001" blue="0.18823529410000001" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="12 Saved Properties &amp; 3 Active Search Alerts (Abu Roummanneh, Malki) will be deleted." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FWI-wQ-0zM">
+                                <rect key="frame" x="27" y="25" width="277" height="28.666666666666671"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="0.85490196080000003" blue="0.83921568629999999" alpha="0.39789424670000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="FWI-wQ-0zM" firstAttribute="top" secondItem="vM0-NC-bmH" secondAttribute="bottom" constant="5" id="04K-Q7-NWh"/>
+                            <constraint firstItem="06t-us-n5q" firstAttribute="leading" secondItem="Vqm-eO-ujv" secondAttribute="leading" id="0sZ-Uf-B7l"/>
+                            <constraint firstItem="FWI-wQ-0zM" firstAttribute="leading" secondItem="vM0-NC-bmH" secondAttribute="leading" id="50U-bh-6UT"/>
+                            <constraint firstItem="06t-us-n5q" firstAttribute="top" secondItem="Vqm-eO-ujv" secondAttribute="top" constant="5" id="5MR-0N-gzF"/>
+                            <constraint firstAttribute="trailing" secondItem="vM0-NC-bmH" secondAttribute="trailing" constant="16" id="LiG-Cz-FOU"/>
+                            <constraint firstItem="FWI-wQ-0zM" firstAttribute="trailing" secondItem="vM0-NC-bmH" secondAttribute="trailing" id="ZL5-VD-fjX"/>
+                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="FWI-wQ-0zM" secondAttribute="bottom" constant="10" id="aMl-sy-IFj"/>
+                            <constraint firstItem="vM0-NC-bmH" firstAttribute="leading" secondItem="06t-us-n5q" secondAttribute="trailing" constant="12" id="brA-7R-nwI"/>
+                            <constraint firstItem="vM0-NC-bmH" firstAttribute="top" secondItem="06t-us-n5q" secondAttribute="top" id="iCx-bH-zWz"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" red="1" green="0.85490196080000003" blue="0.83921568629999999" alpha="0.39789424670000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="Vqm-eO-ujv" secondAttribute="bottom" id="36P-ep-6Wm"/>
+                    <constraint firstItem="Vqm-eO-ujv" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="DtB-XH-jrp"/>
+                    <constraint firstItem="Vqm-eO-ujv" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="oYJ-DS-PRd"/>
+                    <constraint firstAttribute="trailing" secondItem="Vqm-eO-ujv" secondAttribute="trailing" id="v92-Jp-gtd"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <point key="canvasLocation" x="241.22137404580153" y="71.126760563380287"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="xmark.circle.fill" catalog="system" width="128" height="123"/>
+    </resources>
+</document>

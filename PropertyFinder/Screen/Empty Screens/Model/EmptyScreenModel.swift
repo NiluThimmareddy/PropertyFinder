@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct EmptyScreenModel{
+struct EmptyScreenModel : Codable {
     let images : String
     let title : String
     let description : String

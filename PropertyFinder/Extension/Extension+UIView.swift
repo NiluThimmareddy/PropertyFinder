@@ -41,6 +41,13 @@ extension UIView {
         clipsToBounds = true
     }
     
+    
+    func roundBottomCorners(radius: CGFloat = 10) {
+        layer.cornerRadius = radius
+        layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        clipsToBounds = true
+    }
+    
     func applyOverviewGradient(color: UIColor) {
 
         let gradient: CAGradientLayer
@@ -76,7 +83,19 @@ extension UIView {
 }
 
 
+func reloadTableViewAndUpdateHeight(_ tableView: UITableView, _ heightConstraint: NSLayoutConstraint) {
+    
+    tableView.reloadData()
+
+    DispatchQueue.main.async {
+        tableView.layoutIfNeeded()
+        heightConstraint.constant = tableView.contentSize.height
+    }
+}
+
+
 extension UIColor {
+    
     convenience init(hex: String) {
         let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
 
