@@ -46,6 +46,18 @@ class RequestViewingVC: UIViewController {
     }
     
     @IBAction func confirmRequestButtonAction(_ sender: Any) {
+        let vc = storyboard?.instantiateViewController(withIdentifier: "RequestViewingConfirmVC") as! RequestViewingConfirmVC
+        vc.modalPresentationStyle = .pageSheet
+        if let sheet = vc.sheetPresentationController {
+            sheet.detents = [
+                .custom { context in
+                    context.maximumDetentValue * 1
+                }
+            ]
+            sheet.prefersGrabberVisible = true
+            sheet.preferredCornerRadius = 25
+        }
+        present(vc, animated: true)
     }
     
 }
